@@ -1,187 +1,168 @@
 /* ═══════════════════════════════════════════
-   TOKENS — BLEACH × SHADOW
+   TOKENS
+   Mantém a identidade original (preto, vermelho-sangue, violeta, Bebas Neue,
+   cantos cortados) e troca o que atrapalhava a leitura: corpo em IBM Plex Sans,
+   metadados em Plex Mono, contraste mínimo de 4,5:1 em todo texto.
 ═══════════════════════════════════════════ */
 :root {
-  --black:    #060608;
-  --deep:     #0c0c12;
-  --surface:  #111118;
-  --card:     #161620;
-  --lift:     #1e1e2a;
-  --line:     rgba(255,255,255,.07);
-  --white:    #f2f0f8;
-  --silver:   #a8a8c0;
-  --muted:    #5a5a70;
-  --red:      #cc1a1a;
-  --red2:     #ff2a2a;
-  --blood:    #8a0a0a;
-  --crimson:  #e01010;
-  --purple:   #3d1a6e;
-  --purple2:  #6030a8;
-  --neon:     #a060ff;
-  --gold:     #c8a020;
-  --slash:    rgba(204,26,26,.18);
+  --bg:        #08080b;
+  --surface:   #0f0f15;
+  --card:      #13131b;
+  --lift:      #1a1a24;
+  --line:      rgba(255,255,255,.09);
+  --line-2:    rgba(255,255,255,.16);
+
+  --text:      #eeedf5;   /* 17,6:1 sobre --bg */
+  --text-2:    #b9b8c9;   /* 10,2:1 */
+  --text-3:    #8e8da3;   /*  6,1:1 */
+
+  --red:       #d4161c;   /* superfície (botão, marca) */
+  --red-hi:    #ff4447;   /* texto vermelho sobre fundo escuro: 5,9:1 */
+  --red-glow:  rgba(212,22,28,.35);
+  --violet:    #8b5cf6;
+  --violet-hi: #b49bff;   /* texto violeta: 8,4:1 */
+
+  --ok:        #4ade80;
+
+  --f-display: 'Bebas Neue', 'Arial Narrow', sans-serif;
+  --f-body:    'IBM Plex Sans', system-ui, sans-serif;
+  --f-mono:    'IBM Plex Mono', ui-monospace, monospace;
+
+  --cut:       14px;      /* canto cortado, a assinatura da marca */
+  --max:       1180px;
+  --nav-h:     64px;
 }
 
 /* ── Reset ── */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) + 16px);
+  -webkit-text-size-adjust: 100%;
+}
 body {
-  background: var(--black);
-  color: var(--white);
-  font-family: 'Rajdhani', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--f-body);
   font-size: 17px;
-  line-height: 1.65;
+  line-height: 1.6;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+
+::selection { background: var(--red); color: #fff; }
+
+:focus-visible {
+  outline: 2px solid var(--red-hi);
+  outline-offset: 3px;
 }
 
-/* O cursor nativo só some onde o customizado entra no lugar dele. Fora dessa
-   condição — toque, ou quem pediu menos movimento — esconder o nativo deixaria
-   a pessoa sem cursor nenhum. */
-@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  body { cursor: none; }
+/* Fundo: um brilho vermelho e um violeta, fixos, desenhados uma vez.
+   Substitui partículas, scanlines e grão, que custavam pintura a cada quadro. */
+.fundo {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(60rem 40rem at 85% -10%, rgba(212,22,28,.13), transparent 60%),
+    radial-gradient(50rem 40rem at -10% 40%, rgba(139,92,246,.08), transparent 60%),
+    var(--bg);
 }
 
-/* ── Scrollbar ── */
-::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: var(--deep); }
-::-webkit-scrollbar-thumb { background: var(--red); border-radius: 2px; }
-
-/* ── Grain overlay ── */
-body::after {
-  content: '';
-  position: fixed; inset: 0; z-index: 0; pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)' opacity='0.04'/%3E%3C/svg%3E");
-  opacity: .6;
-}
-
-/* ── Scanlines ── */
-body::before {
-  content: '';
-  position: fixed; inset: 0; z-index: 0; pointer-events: none;
-  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,.08) 2px, rgba(0,0,0,.08) 4px);
-}
-
-/* ── Reduced motion ── */
+/* ── Movimento reduzido ── */
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after {
-    animation-duration: 0.01ms !important;
+    animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition-duration: .01ms !important;
   }
 }
 
-/* ── Utility ── */
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity .65s, transform .65s;
-}
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
+/* ── Entrada das seções: só deslocamento curto; o conteúdo nunca fica
+   invisível se o JS falhar, porque a classe só é posta pelo hook. ── */
+.reveal { transition: opacity .5s ease, transform .5s ease; }
+.reveal.pre { opacity: 0; transform: translateY(16px); }
 
-/* ── Dividers ── */
-.divider {
-  width: 100%; height: 1px;
-  background: linear-gradient(90deg, transparent, var(--red) 20%, var(--purple2) 50%, var(--red) 80%, transparent);
-  opacity: .35;
-}
-.divider-symbol {
-  text-align: center; padding: .6rem 0;
-  font-family: 'Bebas Neue', sans-serif; font-size: .9rem;
-  letter-spacing: .8em; color: var(--blood);
-}
-
-/* ── Section base ── */
-.sec-wrap { padding: 8rem 4rem; }
-.sec-wrap .inner { max-width: 1200px; margin: 0 auto; }
+/* ── Seções ── */
+.sec { padding: 5.5rem 2rem; }
+.sec .inner { max-width: var(--max); margin: 0 auto; }
 
 .sec-label {
-  font-family: 'Saira Condensed', sans-serif; font-weight: 600; font-size: .7rem;
-  letter-spacing: .42em; text-transform: uppercase; color: var(--red);
-  display: flex; align-items: center; gap: .8rem; margin-bottom: .8rem;
+  font-family: var(--f-mono); font-weight: 500; font-size: .8rem;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--red-hi);
+  display: flex; align-items: center; gap: .75rem; margin-bottom: .9rem;
 }
 .sec-label::before {
-  content: ''; display: block; width: 24px; height: 1px;
-  background: var(--red); box-shadow: 0 0 6px var(--red);
+  content: ''; width: 28px; height: 2px; background: var(--red);
 }
 
 .sec-heading {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: clamp(3.5rem, 5.5vw, 6rem);
-  line-height: .9; letter-spacing: .04em;
-  color: var(--white);
-  text-shadow: 2px 2px 0 rgba(0,0,0,.8);
+  font-family: var(--f-display); font-weight: 400;
+  font-size: clamp(3rem, 6vw, 5rem);
+  line-height: .92; letter-spacing: .02em;
+  color: var(--text);
 }
-.sec-heading span { color: var(--red); }
+.sec-heading span { color: var(--red-hi); }
 
-/* ── Buttons ── */
+.sec-intro {
+  color: var(--text-2); max-width: 46rem; margin-top: 1.1rem; font-size: 1.05rem;
+}
+
+/* ── Botões ── */
 .btn {
-  font-family: 'Saira Condensed', sans-serif; font-weight: 700; font-size: .8rem;
-  letter-spacing: .22em; text-transform: uppercase;
-  padding: .75rem 2.2rem; border: none; cursor: pointer;
-  text-decoration: none; display: inline-block;
-  clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
-  transition: transform .15s, box-shadow .15s, filter .15s;
-  position: relative; overflow: hidden;
+  --h: 48px;
+  font-family: var(--f-body); font-weight: 600; font-size: .95rem;
+  display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+  min-height: var(--h); padding: 0 1.4rem;
+  border: none; cursor: pointer; text-decoration: none;
+  clip-path: polygon(var(--cut) 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%);
+  transition: background-color .15s, color .15s, transform .15s;
+  white-space: nowrap;
 }
-.btn::before {
-  content: ''; position: absolute; inset: 0;
-  background: linear-gradient(135deg, rgba(255,255,255,.08), transparent);
-  opacity: 0; transition: opacity .2s;
-}
-.btn:hover::before { opacity: 1; }
-.btn:hover { transform: translateY(-2px); filter: brightness(1.15); }
+.btn svg { width: 18px; height: 18px; flex: none; }
 .btn:active { transform: translateY(1px); }
-
-.btn-red {
-  background: var(--red); color: var(--white);
-  box-shadow: 0 0 0 1px var(--blood), 4px 4px 20px rgba(204,26,26,.3);
-}
-.btn-red:hover {
-  box-shadow: 0 0 0 1px var(--red2), 4px 8px 30px rgba(255,42,42,.5);
-}
+.btn-primary { background: var(--red); color: #fff; padding: 0 1.8rem; }
+.btn-primary:hover { background: #ec2228; }
 .btn-ghost {
-  background: transparent; color: var(--silver);
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.15);
+  background: var(--lift); color: var(--text);
 }
-.btn-ghost:hover {
-  color: var(--white);
-  box-shadow: inset 0 0 0 1px var(--purple2), 0 0 20px rgba(96,48,168,.3);
-}
+.btn-ghost:hover { background: #262634; }
+.btn-sm { --h: 40px; font-size: .88rem; padding: 0 1.1rem; --cut: 10px; }
+.btn-sm.btn-primary { padding: 0 1.3rem; }
+.btn small { font-weight: 400; color: rgba(255,255,255,.7); font-size: .8rem; }
+.btn-ghost small { color: var(--text-3); }
 
-/* ── Chip ── */
+/* ── Chip de tecnologia ── */
 .chip {
-  font-family: 'Saira Condensed', sans-serif; font-weight: 600; font-size: .6rem;
-  letter-spacing: .12em; text-transform: uppercase;
-  padding: .22rem .6rem;
-  border: 1px solid rgba(204,26,26,.25); color: var(--muted);
-  background: rgba(204,26,26,.05);
-  clip-path: polygon(4px 0%, 100% 0%, calc(100% - 4px) 100%, 0% 100%);
+  font-family: var(--f-mono); font-size: .78rem; font-weight: 500;
+  color: var(--text-2);
+  padding: .28rem .6rem;
+  background: rgba(255,255,255,.05);
+  border: 1px solid var(--line);
 }
 
-/* ── Slash bg ── */
-.slash-bg {
-  position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
-}
-.slash-bg::before {
-  content: '';
-  position: absolute; top: -20%; left: 55%; width: 2px; height: 200%;
-  background: linear-gradient(180deg, transparent, var(--red) 40%, var(--purple2) 60%, transparent);
-  opacity: .12; transform: rotate(-15deg); transform-origin: top;
-}
-.slash-bg::after {
-  content: '';
-  position: absolute; top: -20%; left: 62%; width: 1px; height: 200%;
-  background: linear-gradient(180deg, transparent, var(--neon) 50%, transparent);
-  opacity: .06; transform: rotate(-15deg); transform-origin: top;
+/* ── Ícone de tecnologia pintado por máscara ── */
+.tech-ico {
+  display: inline-block; width: 1.1em; height: 1.1em; flex: none;
+  background-color: var(--c, var(--text-2));
+  -webkit-mask: var(--m) center / contain no-repeat;
+          mask: var(--m) center / contain no-repeat;
 }
 
-@media (max-width: 1024px) {
-  .sec-wrap { padding: 6rem 3rem; }
+@media (max-width: 900px) {
+  .sec { padding: 4.5rem 1.5rem; }
 }
-@media (max-width: 640px) {
-  .sec-wrap { padding: 5rem 1.5rem; }
+@media (max-width: 560px) {
+  .sec { padding: 3.75rem 1.15rem; }
+  body { font-size: 16px; }
 }
+
+/* ── Link de pular, visível só no foco do teclado ── */
+.pular {
+  position: absolute; left: 1rem; top: -100px; z-index: 200;
+  background: var(--red); color: #fff; padding: .7rem 1rem; font-weight: 600;
+  text-decoration: none;
+}
+.pular:focus { top: 1rem; }

@@ -1,130 +1,75 @@
 .nav {
-  position: fixed; top: 0; width: 100%; z-index: 500;
-  padding: .9rem 4rem;
-  display: flex; justify-content: space-between; align-items: center;
-  background: rgba(6,6,8,.92);
-  /* Sem `backdrop-filter: blur(16px)`. A nav é fixa e o canvas de partículas
-     repinta atrás dela 60 vezes por segundo — cada repintura obrigava o
-     navegador a recalcular o desfoque na largura inteira da tela. E com 92% de
-     opacidade só 8% do fundo aparece: desfocar isso era invisível. */
-  border-bottom: 1px solid var(--line);
+  position: fixed; inset: 0 0 auto 0; z-index: 100;
+  height: var(--nav-h);
+  display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+  padding: 0 2rem;
+  transition: background-color .2s, border-color .2s;
+  border-bottom: 1px solid transparent;
 }
-.nav::after {
-  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
-  background: linear-gradient(90deg, transparent, var(--red) 30%, var(--purple2) 70%, transparent);
-  opacity: .6;
+.rolou {
+  background: rgba(8,8,11,.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom-color: var(--line);
 }
 
 .brand {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 1.6rem; letter-spacing: .2em;
-  color: var(--white); text-decoration: none;
-  text-shadow: 0 0 20px rgba(255,42,42,.5);
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 .4rem; margin-left: -.4rem;
+  font-family: var(--f-display); font-size: 1.9rem; letter-spacing: .06em;
+  text-decoration: none; color: var(--text); line-height: 1;
 }
-.brand span { color: var(--red); }
+.brand span { color: var(--red-hi); }
 
-.links {
-  display: flex; gap: 2.5rem; list-style: none;
+.links { list-style: none; display: flex; gap: .35rem; }
+.links a {
+  display: block; padding: .5rem .8rem;
+  font-size: .93rem; font-weight: 500; color: var(--text-2);
+  text-decoration: none; transition: color .15s;
 }
-.links li a {
-  font-family: 'Saira Condensed', sans-serif; font-weight: 600; font-size: .82rem;
-  letter-spacing: .25em; text-transform: uppercase;
-  color: var(--silver); text-decoration: none;
-  position: relative; padding-bottom: 3px;
-  transition: color .2s;
-}
-.links li a::after {
-  content: ''; position: absolute; bottom: 0; left: 0;
-  height: 1px; width: 0;
-  background: var(--red);
-  transition: width .3s;
-  box-shadow: 0 0 6px var(--red);
-}
-.links li a:hover { color: var(--white); }
-.links li a:hover::after { width: 100%; }
+.links a:hover { color: var(--text); }
 
-/* Direita da nav — lang + hamburguer */
-.navRight {
-  display: flex;
-  align-items: center;
-  gap: .8rem;
-}
+.direita { display: flex; align-items: center; gap: .9rem; }
 
-.langBtn {
-  font-family: 'Saira Condensed', sans-serif; font-weight: 700; font-size: .72rem;
-  letter-spacing: .2em; text-transform: uppercase;
-  color: var(--silver); background: transparent;
-  border: 1px solid rgba(255,255,255,.15);
-  padding: .3rem .75rem; cursor: pointer;
-  clip-path: polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%);
-  transition: color .2s, border-color .2s, background .2s;
-  flex-shrink: 0;
+.lang {
+  background: none; border: 1px solid var(--line-2); cursor: pointer;
+  font-family: var(--f-mono); font-size: .8rem; color: var(--text-3);
+  height: 40px; padding: 0 .75rem; display: inline-flex; align-items: center; gap: .3rem;
 }
-.langBtn:hover {
-  color: var(--white);
-  border-color: var(--red);
-  background: rgba(204,26,26,.1);
-}
+.lang:hover { border-color: var(--text-3); }
+.lang .on { color: var(--text); font-weight: 500; }
+.barra { color: var(--text-3); }
 
-/* Hamburguer — escondido no desktop */
 .hamburger {
-  display: none;
-  flex-direction: column;
-  justify-content: center;
-  gap: 5px;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  padding: .3rem;
+  display: none; width: 44px; height: 44px; background: none; border: none; cursor: pointer;
+  position: relative;
 }
 .hamburger span {
-  display: block;
-  width: 22px; height: 2px;
-  background: var(--white);
-  border-radius: 2px;
-  transition: transform .25s, opacity .25s;
+  position: absolute; left: 11px; width: 22px; height: 2px; background: var(--text);
+  transition: transform .2s;
 }
-.hBarTop    { transform: translateY(7px) rotate(45deg) !important; }
-.hBarMid    { opacity: 0 !important; }
-.hBarBottom { transform: translateY(-7px) rotate(-45deg) !important; }
+.hamburger span:first-child { top: 17px; }
+.hamburger span:last-child  { top: 25px; }
+.hamburger .x1 { transform: translateY(4px) rotate(45deg); }
+.hamburger .x2 { transform: translateY(-4px) rotate(-45deg); }
 
-/* Menu mobile */
-.mobileMenu {
-  display: none;
-  position: absolute;
-  top: 100%; left: 0; right: 0;
-  background: rgba(6,6,8,.97);
-  border-bottom: 1px solid var(--line);
-  flex-direction: column;
-  padding: 1rem 0;
-  /* 97% opaco — o desfoque aqui era literalmente imperceptível, e custava caro
-     justamente no celular, que é onde este menu existe. */
-  z-index: 499;
-}
-.mobileLink {
-  font-family: 'Saira Condensed', sans-serif;
-  font-weight: 600; font-size: .9rem;
-  letter-spacing: .22em; text-transform: uppercase;
-  color: var(--silver); text-decoration: none;
-  padding: .85rem 2rem;
-  border-bottom: 1px solid var(--line);
-  transition: color .2s, background .2s;
-}
-.mobileLink:last-child { border-bottom: none; }
-.mobileLink:hover { color: var(--white); background: rgba(204,26,26,.08); }
+.mobile { display: none; }
 
-/* Breakpoints */
-@media (max-width: 1024px) {
-  .nav { padding: .9rem 2rem; }
-  .links { gap: 1.5rem; }
+@media (max-width: 960px) {
+  .links { display: none; }
+  .hamburger { display: block; }
+  .nav { padding: 0 1rem; }
+  .mobile.mobileAberto {
+    display: flex; flex-direction: column;
+    position: absolute; top: var(--nav-h); left: 0; right: 0;
+    background: rgba(8,8,11,.97); border-bottom: 1px solid var(--line);
+    padding: .5rem 1rem 1.2rem;
+  }
+  .mobile a {
+    padding: .9rem .25rem; font-size: 1.05rem; font-weight: 500;
+    color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line);
+  }
 }
-
-@media (max-width: 768px) {
-  .links     { display: none; }
-  .hamburger { display: flex; }
-  .mobileMenu{ display: flex; }
-}
-
-@media (max-width: 640px) {
-  .nav { padding: .9rem 1.5rem; }
+@media (max-width: 420px) {
+  .cv { padding: 0 .9rem; }
+  .direita { gap: .5rem; }
 }
