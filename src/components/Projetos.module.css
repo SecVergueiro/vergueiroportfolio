@@ -144,3 +144,12 @@
   .corpo { padding: 1.2rem 1.1rem 1.3rem; }
   .titulo { font-size: 2.1rem; }
 }
+
+.provaLink {
+  display: inline-flex; align-items: center; gap: .35rem; margin-top: .45rem;
+  font-family: var(--f-mono); font-size: .8rem; font-weight: 500; color: var(--red-hi);
+  text-underline-offset: 3px; padding: .2rem 0;
+}
+.provaLink svg { width: 14px; height: 14px; }
+.provaLink:hover { color: #fff; }
+.privado { font-family: var(--f-mono); font-size: .8rem; color: var(--text-2); }

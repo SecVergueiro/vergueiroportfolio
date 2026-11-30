@@ -26,6 +26,7 @@ export const DESTAQUES = [
     tecnologias: ['Next.js', 'NestJS', 'TypeScript', 'PostgreSQL', 'Turborepo'],
     demo: 'https://sisvac-cecon-web.vercel.app/auth/login',
     repo: 'https://github.com/SecVergueiro/sisvac-cecon',
+    testes: 'https://github.com/SecVergueiro/sisvac-cecon/blob/HEAD/apps/api/src/modules/aprovacoes/aprovacoes.service.spec.ts',
   },
   {
     id: 'queimadas-am',
@@ -35,6 +36,7 @@ export const DESTAQUES = [
     tecnologias: ['Angular', 'TypeScript', 'Signals', 'Vitest'],
     demo: 'https://queimadas-am-sec.vercel.app',
     repo: 'https://github.com/SecVergueiro/queimadas-am-sec',
+    testes: 'https://github.com/SecVergueiro/queimadas-am-sec/blob/HEAD/src/app/core/csv.spec.ts',
   },
   {
     id: 'transkriptorsec',
@@ -44,6 +46,7 @@ export const DESTAQUES = [
     tecnologias: ['Next.js', 'TypeScript', 'WebGPU', 'Web Worker', 'Prisma'],
     demo: 'https://transkriptorsec.vercel.app',
     repo: 'https://github.com/SecVergueiro/transkriptorsec',
+    testes: 'https://github.com/SecVergueiro/transkriptorsec/tree/HEAD/lib',
   },
   {
     id: 'fitsec',
@@ -59,20 +62,29 @@ export const DESTAQUES = [
   {
     id: 'frequencia',
     titulo: 'Frequência',
-    capa: null,
-    imagens: [],
+    // Prints do emulador com a grade de exemplo do repositório (30/11/2026).
+    capa: { src: '/img/opt/frequencia-capa-800.webp', srcSet: '/img/opt/frequencia-capa-800.webp 800w, /img/opt/frequencia-capa-1600.webp 1600w', largura: 1600, altura: 900 },
+    imagens: [1, 2, 3].map(n => ({
+      src: `/img/opt/frequencia-${n}-800.webp`,
+      srcSet: `/img/opt/frequencia-${n}-800.webp 400w, /img/opt/frequencia-${n}-1600.webp 800w`,
+      retrato: true,
+    })),
     tecnologias: ['Kotlin', 'Jetpack Compose', 'Room', 'WorkManager'],
     demo: null,
     repo: 'https://github.com/SecVergueiro/frequencia-android',
+    testes: 'https://github.com/SecVergueiro/frequencia-android/tree/HEAD/app/src/test/java/app/frequencia/tracker',
   },
   {
     id: 'smt-pulse',
     titulo: 'SMT Pulse',
-    capa: null,
-    imagens: [],
+    // Prints da aplicação rodando local com dois lotes de exemplo (30/11/2026);
+    // o OEE da tela é o calculado pela própria API.
+    capa: { ...img('smt-pulse-1'), largura: 1440, altura: 900 },
+    imagens: [img('smt-pulse-1'), img('smt-pulse-2'), img('smt-pulse-3')],
     tecnologias: ['Angular', 'NestJS', 'Prisma', 'PostgreSQL', 'Jest', 'Docker'],
     demo: null,
     repo: 'https://github.com/SecVergueiro/smt-pulse',
+    testes: 'https://github.com/SecVergueiro/smt-pulse/blob/HEAD/apps/api/src/production/production.service.spec.ts',
   },
 ]
 

@@ -50,7 +50,8 @@ export default function Modal({ projeto, txt, onClose }) {
               <img
                 src={imagens[idx].src}
                 srcSet={imagens[idx].srcSet}
-                sizes="(max-width: 900px) 100vw, 880px"
+                sizes={imagens[idx].retrato ? '300px' : '(max-width: 900px) 100vw, 880px'}
+                className={imagens[idx].retrato ? styles.retrato : undefined}
                 alt={`${projeto.titulo}, ${txt.imagem} ${idx + 1} ${txt.de} ${imagens.length}`}
               />
               {multi && (
@@ -79,9 +80,15 @@ export default function Modal({ projeto, txt, onClose }) {
               </div>
             </div>
 
-            <p className={styles.prova}>
-              <span>{txt.prova}</span>{projeto.prova}
-            </p>
+            <div className={styles.prova}>
+              <span>{txt.prova}</span>
+              <p>{projeto.prova}</p>
+              {projeto.testes && (
+                <a href={projeto.testes} target="_blank" rel="noopener noreferrer" className={styles.provaLink}>
+                  {txt.verTestes}<IcoExterno />
+                </a>
+              )}
+            </div>
 
             <ul className={styles.chips} aria-label={txt.tecnologias}>
               {projeto.tecnologias.map(t => <li key={t} className="chip">{t}</li>)}

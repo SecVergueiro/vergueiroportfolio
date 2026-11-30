@@ -24,6 +24,7 @@
 
 .galeria { position: relative; background: #0b0b10; border-bottom: 1px solid var(--line); }
 .galeria img { width: 100%; height: auto; max-height: 62vh; object-fit: contain; }
+.galeria img.retrato { width: auto; height: 62vh; margin: 0 auto; padding: 1rem 0; box-sizing: content-box; }
 .controles {
   display: flex; align-items: center; justify-content: center; gap: .75rem;
   border-top: 1px solid var(--line); padding: .25rem;
@@ -77,3 +78,10 @@
   .corpo { padding: 1.25rem 1.15rem 1.5rem; }
   .titulo { font-size: 2.3rem; }
 }
+
+.provaLink {
+  display: inline-flex; align-items: center; gap: .35rem; margin-top: .45rem;
+  font-family: var(--f-mono); font-size: .8rem; font-weight: 500; color: var(--red-hi);
+  text-underline-offset: 3px;
+}
+.provaLink svg { width: 14px; height: 14px; }

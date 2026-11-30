@@ -9,8 +9,6 @@ import styles from './Projetos.module.css'
 // Capa de projeto sem print: uma frase tirada do próprio README do projeto,
 // em vez de um print inventado.
 const CAPAS_TEXTO = {
-  frequencia:  { linha: { pt: '“Fui ou faltei?”', en: '“Did I go or skip?”' }, sub: { pt: 'a pergunta que o app faz depois de cada aula', en: 'what the app asks after every class' } },
-  'smt-pulse': { linha: { pt: 'Nenhum lote pula etapa', en: 'No batch skips a stage' }, sub: { pt: 'SMT › SPI › Refusão › AOI › ICT › FCT', en: 'SMT › SPI › Reflow › AOI › ICT › FCT' } },
 }
 
 function Capa({ projeto, lang }) {
@@ -57,10 +55,15 @@ function Destaque({ projeto, indice, txt, abrir, lang }) {
           <p className={styles.desafio}>{projeto.desafio}</p>
         </div>
 
-        <p className={styles.prova}>
+        <div className={styles.prova}>
           <span className={styles.provaRot}>{txt.prova}</span>
-          {projeto.prova}
-        </p>
+          <p>{projeto.prova}</p>
+          {projeto.testes && (
+            <a href={projeto.testes} target="_blank" rel="noopener noreferrer" className={styles.provaLink}>
+              {txt.verTestes}<IcoExterno />
+            </a>
+          )}
+        </div>
 
         <ul className={styles.chips} aria-label={txt.tecnologias}>
           {projeto.tecnologias.map(t => <li key={t} className="chip">{t}</li>)}
@@ -77,6 +80,7 @@ function Destaque({ projeto, indice, txt, abrir, lang }) {
               <IcoCodigo />{txt.codigo}
             </a>
           )}
+          {!projeto.demo && !projeto.repo && <span className={styles.privado}>{txt.privado}</span>}
           <button type="button" className={styles.detalhes} onClick={() => abrir(projeto)} aria-haspopup="dialog">
             {txt.detalhes}<span className={styles.sr}> — {projeto.titulo}</span>
           </button>
