@@ -22,7 +22,7 @@
 .fechar:hover { border-color: var(--red-hi); }
 .fechar svg { width: 20px; height: 20px; }
 
-.galeria { position: relative; background: #0b0b10; border-bottom: 1px solid var(--line); }
+.galeria { position: relative; background: #0b0b10; border-bottom: 1px solid var(--line); padding-top: 3.75rem; }
 .galeria img { width: 100%; height: auto; max-height: 62vh; object-fit: contain; }
 .galeria img.retrato { width: auto; height: 62vh; margin: 0 auto; padding: 1rem 0; box-sizing: content-box; }
 .controles {

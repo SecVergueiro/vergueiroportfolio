@@ -7,18 +7,19 @@ import Formacao    from './components/Formacao'
 import Contato     from './components/Contato'
 import Footer      from './components/Footer'
 
-// Ordem pensada para quem recruta: quem é (topo), o que já fez (projetos e
-// experiência), com o quê (stack), formação e como falar com ele.
+// Ordem pensada para quem recruta: quem é (topo), onde trabalhou e o que
+// entregou (experiência), o que construiu sozinho (projetos), com o quê
+// (stack), formação e como falar com ele.
 export default function App() {
   return (
     <>
       <div className="fundo" aria-hidden="true" />
-      <a href="#projetos" className="pular">Pular para os projetos</a>
+      <a href="#experiencia" className="pular">Pular para o conteúdo</a>
       <Nav />
       <main>
         <Hero />
-        <Projetos />
         <Experiencia />
+        <Projetos />
         <Stack />
         <Formacao />
         <Contato />

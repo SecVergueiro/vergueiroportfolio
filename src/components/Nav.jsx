@@ -11,8 +11,8 @@ export default function Nav() {
   const [rolou, setRolou] = useState(false)
 
   const ITENS = [
-    { href: '#projetos',    label: nav.projetos },
     { href: '#experiencia', label: nav.experiencia },
+    { href: '#projetos',    label: nav.projetos },
     { href: '#stack',       label: nav.stack },
     { href: '#formacao',    label: nav.formacao },
     { href: '#contato',     label: nav.contato },

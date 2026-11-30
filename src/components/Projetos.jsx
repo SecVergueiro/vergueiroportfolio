@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { DESTAQUES, ESTUDOS } from '../data'
+import { DESTAQUES, OUTROS, ESTUDOS } from '../data'
 import { useReveal } from '../hooks/useReveal'
 import { useLang } from '../context/LangContext'
 import { IcoCodigo, IcoExterno, IcoMais, IcoMenos } from './Icones'
@@ -36,13 +36,12 @@ function Capa({ projeto, lang }) {
   )
 }
 
-function Destaque({ projeto, indice, txt, abrir, lang }) {
+function Destaque({ projeto, txt, abrir, lang }) {
   const ref = useReveal()
   return (
     <article ref={ref} className={`${styles.card} reveal`} aria-labelledby={`p-${projeto.id}`}>
       <div className={styles.capa}>
         <Capa projeto={projeto} lang={lang} />
-        <span className={styles.num} aria-hidden="true">{String(indice + 1).padStart(2, '0')}</span>
       </div>
 
       <div className={styles.corpo}>
@@ -87,6 +86,45 @@ function Destaque({ projeto, indice, txt, abrir, lang }) {
         </div>
       </div>
     </article>
+  )
+}
+
+function Outros({ txt, abrir }) {
+  const { t } = useLang()
+  const o = t.outros
+  const lista = OUTROS.map(proj => ({ ...proj, ...t.projetos_data[proj.id] }))
+  return (
+    <div className={styles.outros}>
+      <h3 className={styles.outrosTitulo}>{o.heading}</h3>
+      <p className={styles.outrosIntro}>{o.intro}</p>
+      <ul className={styles.outrosLista}>
+        {lista.map(proj => (
+          <li key={proj.id} className={styles.outro}>
+            <div>
+              <p className={styles.contexto}>{proj.contexto}</p>
+              <p className={styles.outroTitulo}>{proj.titulo}</p>
+              <p className={styles.outroResumo}>{proj.resumo}</p>
+            </div>
+            <div className={styles.outroAcoes}>
+              {proj.demo && (
+                <a href={proj.demo} target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-sm">
+                  {txt.demo}<IcoExterno />
+                </a>
+              )}
+              {proj.repo && (
+                <a href={proj.repo} target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-sm">
+                  <IcoCodigo />{txt.codigo}
+                </a>
+              )}
+              {!proj.demo && !proj.repo && <span className={styles.privado}>{txt.privado}</span>}
+              <button type="button" className={styles.detalhes} onClick={() => abrir(proj)} aria-haspopup="dialog">
+                {txt.detalhes}<span className={styles.sr}> — {proj.titulo}</span>
+              </button>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
   )
 }
 
@@ -140,7 +178,8 @@ export default function Projetos() {
   const topoRef = useReveal()
 
   const lista = DESTAQUES.map(proj => ({ ...proj, ...t.projetos_data[proj.id] }))
-  const aberto = modal ? lista.find(x => x.id === modal.id) : null
+  const todos = [...lista, ...OUTROS.map(proj => ({ ...proj, ...t.projetos_data[proj.id] }))]
+  const aberto = modal ? todos.find(x => x.id === modal.id) : null
 
   return (
     <section id="projetos" className="sec" aria-labelledby="projetos-titulo">
@@ -152,11 +191,12 @@ export default function Projetos() {
         </div>
 
         <div className={styles.grid}>
-          {lista.map((proj, i) => (
-            <Destaque key={proj.id} projeto={proj} indice={i} txt={p} abrir={setModal} lang={lang} />
+          {lista.map(proj => (
+            <Destaque key={proj.id} projeto={proj} txt={p} abrir={setModal} lang={lang} />
           ))}
         </div>
 
+        <Outros txt={p} abrir={setModal} />
         <Estudos />
       </div>
       <Modal projeto={aberto} txt={p} onClose={() => setModal(null)} />

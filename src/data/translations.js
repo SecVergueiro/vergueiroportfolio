@@ -22,7 +22,7 @@ export const translations = {
     hero: {
       selo:    'Aberto a vagas júnior',
       papel:   'Desenvolvedor full-stack júnior · Android · IA aplicada',
-      frase:   'Web, Android e automação com IA. Abaixo, projetos com demo ou código e uma prova que dá para conferir: app que funciona sem sinal, painel que lida com dado público sujo, IA rodando no navegador.',
+      frase:   'No estágio da AIONS validei os arquivos de pagamento da folha e automatizei processos com n8n e IA. Nos projetos abaixo, todos com código aberto e testes: um app Android que funciona offline, um painel que lida com dado público sujo e IA rodando no navegador.',
       fatos: [
         { rot: 'Base',        val: 'Manaus, AM, Brasil' },
         { rot: 'Formação',    val: 'ADS na Fametro, conclusão em dez/2026' },
@@ -37,7 +37,7 @@ export const translations = {
     projetos: {
       label:   'Trabalho próprio',
       heading: ['Projetos', 'em destaque'],
-      intro:   'Seis projetos meus. Em cada um: o problema, a parte difícil e a prova.',
+      intro:   'Quatro projetos meus, com código aberto e testes. Em cada um: o problema, a parte difícil e a prova.',
       desafio: 'A parte difícil',
       solucao: 'Como resolvi',
       prova:   'Prova',
@@ -74,13 +74,13 @@ export const translations = {
         resumo:   'Transcreve áudio com o Whisper rodando no próprio navegador. O arquivo não sai do computador.',
         desafio:  'Rodar um modelo de IA no navegador sem travar a tela durante um áudio longo e sem pagar API.',
         solucao:  'WebGPU com queda automática para WASM, todo o processamento num Web Worker. Em volta: cadastro completo com Prisma e SQLite, player com forma de onda tirada do PCM, tempos clicáveis e exportação em SRT, VTT e texto.',
-        prova:    'O modelo é baixado uma vez e depois a transcrição roda offline. Os limites foram medidos: a separação de falantes ficou perto do acaso e está documentada',
+        prova:    '36 testes automatizados (exportação, áudio e separação de falantes). A separação de falantes foi medida com gabarito, ficou perto do acaso e está documentada como limitação',
       },
       frequencia: {
         contexto: 'Projeto pessoal · Android',
         resumo:   'App Android que avisa quantas faltas ainda cabem em cada disciplina da faculdade.',
         desafio:  'Cada disciplina tem regra própria de faltas, os lembretes precisam sobreviver a reinício e troca de fuso, e reinstalar o app não pode apagar o histórico de quem usa.',
-        solucao:  'Feito para uma pessoa que usa no dia a dia. Regras de faltas como funções puras, sem Android, testadas na JVM. Room e DataStore no aparelho, lembretes com WorkManager, injeção de dependência manual. O primeiro APK já saiu assinado com a chave de produção, para as atualizações não exigirem desinstalar.',
+        solucao:  'Está instalado e em uso no celular de uma pessoa. Regras de faltas como funções puras, sem Android, testadas na JVM. Room e DataStore no aparelho, lembretes com WorkManager, injeção de dependência manual. O primeiro APK já saiu assinado com a chave de produção, para as atualizações não exigirem desinstalar.',
         prova:    '32 testes na JVM e 91 testes instrumentados de tela e banco',
       },
       'smt-pulse': {
@@ -88,7 +88,7 @@ export const translations = {
         resumo:   'Rastreia lotes numa linha de montagem de placas eletrônicas e calcula a eficiência da linha (OEE).',
         desafio:  'Um lote não pode pular nenhuma das seis etapas da linha, e o painel não pode inventar número quando a linha não produziu nada.',
         solucao:  'API em NestJS com Prisma e PostgreSQL libera as seis etapas (SMT, SPI, refusão, AOI, ICT, FCT) em ordem. O OEE sai dos registros das últimas 8 horas e, sem produção, a tela diz "sem dados". A rastreabilidade consulta o histórico gravado pelo número do lote.',
-        prova:    'Testes com Jest, banco em Docker e migration SQL versionada',
+        prova:    '5 testes Jest das regras de apontamento e do cálculo do OEE; banco em Docker com migration SQL versionada',
       },
       sisvac: {
         contexto: 'TCC reformulado · full-stack',
@@ -97,6 +97,10 @@ export const translations = {
         solucao:  'Monorepo com Turborepo, Next.js no front e NestJS na API, permissões por nível de gestão e PDF gerado por stream. Um workflow do GitHub Actions apaga e recria os dados de exemplo da demo.',
         prova:    'Demo pública no ar: dá para criar uma conta e testar o fluxo de pedido e aprovação',
       },
+    },
+    outros: {
+      heading: 'Outros projetos',
+      intro:   'Também meus, mas sem a mesma prova aberta: um com o repositório privado, outro com poucos testes.',
     },
     estudos: {
       label:   'Cursos',
@@ -146,7 +150,7 @@ export const translations = {
         web:     'Web e APIs',
         android: 'Android',
         ia:      'Automação e integração',
-        dados:   'Dados, testes e entrega',
+        dados:   'Dados, automação e testes',
         estudo:  'Estudando, ainda sem projeto publicado aqui',
       },
     },
@@ -202,7 +206,7 @@ export const translations = {
     hero: {
       selo:    'Open to junior roles',
       papel:   'Junior full-stack developer · Android · Applied AI',
-      frase:   'Web, Android and AI automation. Below, projects with a demo or source code and proof you can check: an app that works with no signal, a dashboard that copes with dirty public data, AI running in the browser.',
+      frase:   'In my AIONS internship I validated payroll payment files and automated processes with n8n and AI. In the projects below, all with open source code and tests: an Android app that works offline, a dashboard that copes with dirty public data and AI running in the browser.',
       fatos: [
         { rot: 'Based in',   val: 'Manaus, AM, Brazil' },
         { rot: 'Education',  val: 'Systems Analysis and Development, Fametro, graduating Dec 2026' },
@@ -217,7 +221,7 @@ export const translations = {
     projetos: {
       label:   'My own work',
       heading: ['Featured', 'projects'],
-      intro:   'Six projects of mine. For each one: the problem, the hard part and the proof.',
+      intro:   'Four projects of mine, with open source code and tests. For each one: the problem, the hard part and the proof.',
       desafio: 'The hard part',
       solucao: 'How I solved it',
       prova:   'Proof',
@@ -254,13 +258,13 @@ export const translations = {
         resumo:   'Transcribes audio with Whisper running inside the browser. The file never leaves the computer.',
         desafio:  'Running an AI model in the browser without freezing the page on a long file and without paying for an API.',
         solucao:  'WebGPU with automatic fallback to WASM, all processing in a Web Worker. Around it: full CRUD with Prisma and SQLite, a player with the waveform taken from the PCM, clickable timestamps and export to SRT, VTT and text.',
-        prova:    'The model downloads once and transcription then runs offline. Limits were measured: speaker separation landed near chance and is documented',
+        prova:    '36 automated tests (export, audio and speaker separation). Speaker separation was measured against ground truth, landed near chance and is documented as a limitation',
       },
       frequencia: {
         contexto: 'Personal project · Android',
         resumo:   'Android app that tells how many absences are still allowed in each college course.',
         desafio:  'Each course has its own absence rule, reminders must survive reboots and time zone changes, and reinstalling must never wipe the user history.',
-        solucao:  'Built for one person who uses it daily. Absence rules as pure functions with no Android dependency, tested on the JVM. Room and DataStore on the device, reminders with WorkManager, hand-written dependency injection. The first APK already shipped signed with the release key, so updates never require uninstalling.',
+        solucao:  'It is installed and in daily use on one person\'s phone. Absence rules as pure functions with no Android dependency, tested on the JVM. Room and DataStore on the device, reminders with WorkManager, hand-written dependency injection. The first APK already shipped signed with the release key, so updates never require uninstalling.',
         prova:    '32 JVM tests and 91 instrumented UI and database tests',
       },
       'smt-pulse': {
@@ -268,7 +272,7 @@ export const translations = {
         resumo:   'Tracks batches on an electronics assembly line and computes equipment efficiency (OEE).',
         desafio:  'A batch must never skip any of the six line stages, and the dashboard must not make up numbers when the line produced nothing.',
         solucao:  'A NestJS API with Prisma and PostgreSQL releases the six stages (SMT, SPI, reflow, AOI, ICT, FCT) in order. OEE comes from the last 8 hours of records and, with no production, the UI says "no data". Traceability queries the stored history by batch number.',
-        prova:    'Jest tests, database in Docker and a versioned SQL migration',
+        prova:    '5 Jest tests on the production-entry rules and the OEE formula; database in Docker with a versioned SQL migration',
       },
       sisvac: {
         contexto: 'Reworked final-year project · full-stack',
@@ -277,6 +281,10 @@ export const translations = {
         solucao:  'Turborepo monorepo, Next.js front-end and NestJS API, permissions by management level and PDFs generated as streams. A GitHub Actions workflow wipes and reseeds the demo sample data.',
         prova:    'Live public demo: you can create an account and try the request and approval flow',
       },
+    },
+    outros: {
+      heading: 'Other projects',
+      intro:   'Also mine, but without the same open proof: one has a private repository, the other few tests.',
     },
     estudos: {
       label:   'Courses',
@@ -326,7 +334,7 @@ export const translations = {
         web:     'Web and APIs',
         android: 'Android',
         ia:      'Automation and integration',
-        dados:   'Data, testing and delivery',
+        dados:   'Data, automation and testing',
         estudo:  'Studying, no published project here yet',
       },
     },
