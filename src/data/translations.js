@@ -56,8 +56,8 @@ export const translations = {
       fitsec: {
         contexto: 'Projeto pessoal · PWA',
         resumo:   'App de treino que continua funcionando na academia sem internet.',
-        desafio:  'Na academia não tem sinal e o iPhone fecha o app a cada troca de tela. Abrir do zero vira o caso mais comum, e o navegador diz que está online mesmo com o 4G ruim (navigator.onLine).',
-        solucao:  'Leitura primeiro do IndexedDB e depois do servidor, sem tela de carregando. O treino grava no aparelho na hora e sai por uma fila de sincronização; leitura e escrita têm teto de 6 segundos, e passar dele manda para a fila, não para uma tela de erro. O descanso vai para o timer nativo do iPhone pelo app Atalhos.',
+        desafio:  'Na academia não tem sinal e o iPhone fecha o app a cada troca de tela. Abrir do zero vira o caso mais comum, e o navegador diz que está online mesmo com o 4G ruim.',
+        solucao:  'Leitura primeiro do IndexedDB e depois do servidor, sem tela de carregando. O treino grava no aparelho na hora e sai por uma fila de sincronização; como o navigator.onLine não é confiável, leitura e escrita têm teto de 6 segundos, e passar dele manda para a fila, não para uma tela de erro. O descanso vai para o timer nativo do iPhone pelo app Atalhos.',
         prova:    '104 testes automatizados na fila de sincronização e nos timers',
       },
       'queimadas-am': {
@@ -72,7 +72,7 @@ export const translations = {
         resumo:   'Transcreve áudio com o Whisper rodando no próprio navegador. O arquivo não sai do computador.',
         desafio:  'Rodar um modelo de IA no navegador sem travar a tela durante um áudio longo e sem pagar API.',
         solucao:  'WebGPU com queda automática para WASM, todo o processamento num Web Worker. Em volta: cadastro completo com Prisma e SQLite, player com forma de onda tirada do PCM, tempos clicáveis e exportação em SRT, VTT e texto.',
-        prova:    'A separação de falantes foi medida com gabarito, ficou perto do acaso e está documentada como limitação',
+        prova:    'O modelo é baixado uma vez e depois a transcrição roda offline. Os limites foram medidos: a separação de falantes ficou perto do acaso e está documentada',
       },
       frequencia: {
         contexto: 'Projeto pessoal · Android',
@@ -234,8 +234,8 @@ export const translations = {
       fitsec: {
         contexto: 'Personal project · PWA',
         resumo:   'Workout app that keeps working at a gym with no internet.',
-        desafio:  'The gym has no signal and iOS kills the app on every app switch. Starting from scratch becomes the common case, and the browser reports online even on bad 4G (navigator.onLine).',
-        solucao:  'Reads come from IndexedDB first and the server second, with no loading screen. A workout is saved on the device instantly and leaves through a sync queue; reads and writes have a 6-second ceiling, and going over it sends the operation to the queue, not to an error screen. Rest time goes to the native iPhone timer through the Shortcuts app.',
+        desafio:  'The gym has no signal and iOS kills the app on every app switch. Starting from scratch becomes the common case, and the browser reports online even on bad 4G.',
+        solucao:  'Reads come from IndexedDB first and the server second, with no loading screen. A workout is saved on the device instantly and leaves through a sync queue; since navigator.onLine is unreliable, reads and writes have a 6-second ceiling, and going over it sends the operation to the queue, not to an error screen. Rest time goes to the native iPhone timer through the Shortcuts app.',
         prova:    '104 automated tests on the sync queue and the timers',
       },
       'queimadas-am': {
@@ -250,7 +250,7 @@ export const translations = {
         resumo:   'Transcribes audio with Whisper running inside the browser. The file never leaves the computer.',
         desafio:  'Running an AI model in the browser without freezing the page on a long file and without paying for an API.',
         solucao:  'WebGPU with automatic fallback to WASM, all processing in a Web Worker. Around it: full CRUD with Prisma and SQLite, a player with the waveform taken from the PCM, clickable timestamps and export to SRT, VTT and text.',
-        prova:    'Speaker separation was measured against ground truth, landed near chance and is documented as a limitation',
+        prova:    'The model downloads once and transcription then runs offline. Limits were measured: speaker separation landed near chance and is documented',
       },
       frequencia: {
         contexto: 'Personal project · Android',

@@ -19,15 +19,6 @@ const img = (nome) => ({
 // capa tipográfica (CapaTexto em Projetos.jsx), nunca um print inventado.
 export const DESTAQUES = [
   {
-    id: 'fitsec',
-    titulo: 'FitSec',
-    capa: { ...img('fitsec'), largura: 1280, altura: 720, zoom: 1.9, foco: '50% 45%' },
-    imagens: [img('fitsec')],
-    tecnologias: ['Next.js', 'TypeScript', 'Supabase', 'IndexedDB', 'PWA'],
-    demo: 'https://fitsec.vercel.app',
-    repo: null, // repositório privado: o botão levaria a um 404
-  },
-  {
     id: 'sisvac',
     titulo: 'SISVAC',
     capa: { ...img('sisvacv2_1'), largura: 1869, altura: 936, foco: 'left top', zoom: 1.35 },
@@ -53,6 +44,17 @@ export const DESTAQUES = [
     tecnologias: ['Next.js', 'TypeScript', 'WebGPU', 'Web Worker', 'Prisma'],
     demo: 'https://transkriptorsec.vercel.app',
     repo: 'https://github.com/SecVergueiro/transkriptorsec',
+  },
+  {
+    id: 'fitsec',
+    titulo: 'FitSec',
+    capa: { ...img('fitsec'), largura: 1280, altura: 720, zoom: 1.9, foco: '50% 45%' },
+    imagens: [img('fitsec')],
+    tecnologias: ['Next.js', 'TypeScript', 'Supabase', 'IndexedDB', 'PWA'],
+    // Demo fora do ar (DEPLOYMENT_NOT_FOUND em 30/11/2026) e repositório privado:
+    // sem link até um dos dois voltar.
+    demo: null,
+    repo: null,
   },
   {
     id: 'frequencia',
@@ -86,7 +88,7 @@ export const ESTUDOS = [
   { trilha: 'Angular',    titulo: 'Lista de Compras', demo: 'https://listadecompras-angular.vercel.app',              repo: 'https://github.com/SecVergueiro/listadecomprasAngular' },
   { trilha: 'JavaScript', titulo: 'VidFlow (Node.js)', demo: 'https://vidflow-nodejs-nu.vercel.app',                  repo: 'https://github.com/SecVergueiro/vidflow-nodejs' },
   { trilha: 'JavaScript', titulo: 'CodeConnect',      demo: 'https://codeconnect-await-async.vercel.app',             repo: 'https://github.com/SecVergueiro/codeconnect-await-async' },
-  { trilha: 'JavaScript', titulo: 'Fokus',            demo: 'https://fokus-project-six.vercel.app',                   repo: 'https://github.com/SecVergueiro/fokus-project' },
+  { trilha: 'JavaScript', titulo: 'Fokus',            demo: 'https://fokus-project-a7cl.vercel.app',                   repo: 'https://github.com/SecVergueiro/fokus-project' },
   { trilha: 'JavaScript', titulo: 'LoL Login',        demo: 'https://login-screen-kappa-taupe.vercel.app',            repo: 'https://github.com/SecVergueiro/login-screen' },
 ]
 
