@@ -3,7 +3,9 @@
   gap: 1.25rem; margin-top: 3rem;
 }
 .grupo {
-  background: var(--card); border: 1px solid var(--line); padding: 1.4rem 1.5rem 1.5rem;
+  position: relative;
+  background: linear-gradient(180deg, rgba(255,255,255,.025), transparent 60%), var(--card);
+  border: 1px solid var(--line); padding: 1.4rem 1.5rem 1.5rem;
   clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
 }
 .grupoTitulo {
@@ -18,7 +20,10 @@
   background: rgba(255,255,255,.04); border: 1px solid var(--line);
   font-size: .95rem; font-weight: 500; color: var(--text);
 }
-.item :global(.tech-ico) { width: 20px; height: 20px; }
+.item :global(.tech-ico) { width: 20px; height: 20px; filter: drop-shadow(0 0 6px var(--c)); }
+.estudo { grid-column: 1 / -1; background: transparent; border-style: dashed; border-color: var(--line-2); }
+.estudo .item { background: transparent; color: var(--text-2); }
+.estudo .item :global(.tech-ico) { filter: none; opacity: .8; }
 .semIcone { width: 8px; height: 8px; background: var(--text-3); transform: rotate(45deg); margin: 0 6px; }
 
 @media (max-width: 800px) {

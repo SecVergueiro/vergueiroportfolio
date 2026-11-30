@@ -9,11 +9,11 @@ import styles from './Projetos.module.css'
 // Capa de projeto sem print: uma frase tirada do próprio README do projeto,
 // em vez de um print inventado.
 const CAPAS_TEXTO = {
-  frequencia:  { linha: 'Fui ou faltei?', sub: 'Kotlin · Compose · Room' },
-  'smt-pulse': { linha: 'SMT › SPI › Refusão › AOI › ICT › FCT', sub: 'NestJS · Prisma · PostgreSQL', longa: true },
+  frequencia:  { linha: { pt: '“Fui ou faltei?”', en: '“Did I go or skip?”' }, sub: { pt: 'a pergunta que o app faz depois de cada aula', en: 'what the app asks after every class' } },
+  'smt-pulse': { linha: { pt: 'Nenhum lote pula etapa', en: 'No batch skips a stage' }, sub: { pt: 'SMT › SPI › Refusão › AOI › ICT › FCT', en: 'SMT › SPI › Reflow › AOI › ICT › FCT' } },
 }
 
-function Capa({ projeto }) {
+function Capa({ projeto, lang }) {
   if (projeto.capa) {
     return (
       <img
@@ -25,25 +25,25 @@ function Capa({ projeto }) {
         alt=""
         loading="lazy"
         decoding="async"
-        style={projeto.capa.foco ? { objectPosition: projeto.capa.foco } : undefined}
+        style={{ objectPosition: projeto.capa.foco, transform: projeto.capa.zoom ? `scale(${projeto.capa.zoom})` : undefined, transformOrigin: projeto.capa.foco }}
       />
     )
   }
   const c = CAPAS_TEXTO[projeto.id]
   return (
-    <div className={`${styles.capaTexto} ${c?.longa ? styles.capaLonga : ''}`}>
-      <span className={styles.capaLinha}>{c?.linha ?? projeto.titulo}</span>
-      <span className={styles.capaSub}>{c?.sub}</span>
+    <div className={styles.capaTexto}>
+      <span className={styles.capaLinha}>{c?.linha[lang] ?? projeto.titulo}</span>
+      <span className={styles.capaSub}>{c?.sub[lang]}</span>
     </div>
   )
 }
 
-function Destaque({ projeto, indice, txt, abrir }) {
+function Destaque({ projeto, indice, txt, abrir, lang }) {
   const ref = useReveal()
   return (
     <article ref={ref} className={`${styles.card} reveal`} aria-labelledby={`p-${projeto.id}`}>
       <div className={styles.capa}>
-        <Capa projeto={projeto} />
+        <Capa projeto={projeto} lang={lang} />
         <span className={styles.num} aria-hidden="true">{String(indice + 1).padStart(2, '0')}</span>
       </div>
 
@@ -130,7 +130,7 @@ function Estudos() {
 }
 
 export default function Projetos() {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const p = t.projetos
   const [modal, setModal] = useState(null)
   const topoRef = useReveal()
@@ -149,7 +149,7 @@ export default function Projetos() {
 
         <div className={styles.grid}>
           {lista.map((proj, i) => (
-            <Destaque key={proj.id} projeto={proj} indice={i} txt={p} abrir={setModal} />
+            <Destaque key={proj.id} projeto={proj} indice={i} txt={p} abrir={setModal} lang={lang} />
           ))}
         </div>
 

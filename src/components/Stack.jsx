@@ -3,10 +3,10 @@ import { useReveal } from '../hooks/useReveal'
 import { useLang } from '../context/LangContext'
 import styles from './Stack.module.css'
 
-function Grupo({ titulo, itens }) {
+function Grupo({ titulo, itens, estudo }) {
   const ref = useReveal()
   return (
-    <div ref={ref} className={`${styles.grupo} reveal`}>
+    <div ref={ref} className={`${styles.grupo} ${estudo ? styles.estudo : ''} reveal`}>
       <h3 className={styles.grupoTitulo}>{titulo}</h3>
       <ul className={styles.itens}>
         {itens.map(it => (
@@ -36,7 +36,7 @@ export default function Stack() {
           <h2 id="stack-titulo" className="sec-heading">{s.heading[0]}<span>{s.heading[1]}</span></h2>
         </div>
         <div className={styles.grade}>
-          {STACK.map(g => <Grupo key={g.grupo} titulo={s.grupos[g.grupo]} itens={g.itens} />)}
+          {STACK.map(g => <Grupo key={g.grupo} titulo={s.grupos[g.grupo]} itens={g.itens} estudo={g.estudo} />)}
         </div>
       </div>
     </section>

@@ -22,7 +22,7 @@ export const translations = {
     hero: {
       selo:    'Aberto a vagas júnior',
       papel:   'Desenvolvedor full-stack júnior · Android · IA aplicada',
-      frase:   'Faço software que aguenta o uso real: app que funciona sem sinal, painel que lida com dado sujo, IA rodando no navegador. Cada projeto aqui tem demo ou código, e o teste que prova o que ele faz.',
+      frase:   'Web, Android e automação com IA. Abaixo, projetos com demo ou código e uma prova que dá para conferir: app que funciona sem sinal, painel que lida com dado público sujo, IA rodando no navegador.',
       fatos: [
         { rot: 'Base',        val: 'Manaus, AM · aceito mudança para Campinas ou São Paulo' },
         { rot: 'Formação',    val: 'ADS na Fametro, conclusão em dez/2026' },
@@ -37,7 +37,7 @@ export const translations = {
     projetos: {
       label:   'Trabalho próprio',
       heading: ['Projetos', 'em destaque'],
-      intro:   'Seis projetos que fiz do zero. Em cada um: o problema, a parte difícil e a prova.',
+      intro:   'Seis projetos meus. Em cada um: o problema, a parte difícil e a prova.',
       desafio: 'A parte difícil',
       solucao: 'Como resolvi',
       prova:   'Prova',
@@ -56,16 +56,16 @@ export const translations = {
       fitsec: {
         contexto: 'Projeto pessoal · PWA',
         resumo:   'App de treino que continua funcionando na academia sem internet.',
-        desafio:  'Na academia não tem sinal e o iPhone fecha o app a cada troca de tela. Abrir do zero vira o caminho mais comum, e o navigator.onLine diz que está online no 4G ruim.',
+        desafio:  'Na academia não tem sinal e o iPhone fecha o app a cada troca de tela. Abrir do zero vira o caso mais comum, e o navegador diz que está online mesmo com o 4G ruim (navigator.onLine).',
         solucao:  'Leitura primeiro do IndexedDB e depois do servidor, sem tela de carregando. O treino grava no aparelho na hora e sai por uma fila de sincronização; leitura e escrita têm teto de 6 segundos, e passar dele manda para a fila, não para uma tela de erro. O descanso vai para o timer nativo do iPhone pelo app Atalhos.',
-        prova:    '104 testes cobrindo a fila de sincronização e os timers',
+        prova:    '104 testes automatizados na fila de sincronização e nos timers',
       },
       'queimadas-am': {
         contexto: 'Projeto pessoal · dados abertos',
         resumo:   'Painel dos focos de calor no Amazonas, com o dado público do INPE lido direto no navegador.',
-        desafio:  'O dado chega sujo e muda sem aviso: latitude com espaço na frente, horário em GMT num estado que é UTC−4, o mesmo incêndio contado várias vezes porque vários satélites o veem, e colunas vazias em dias inteiros, inclusive no dia que o painel mostra.',
-        solucao:  'A intensidade usa o FRP, preenchido em cerca de 97% das linhas, e dado ausente aparece como ausente, nunca como zero. A tela trata arquivo do dia ainda não publicado, formato alterado, dia sem foco e FRP parcial. Sem back-end: o servidor do INPE libera CORS.',
-        prova:    '57 testes offline, 22 só no parser, e 1 teste de contrato contra o servidor do INPE',
+        desafio:  'O dado público chega sujo e muda sem aviso: horário em outro fuso (GMT num estado UTC−4), o mesmo incêndio contado várias vezes porque vários satélites o veem e colunas vazias em dias inteiros, inclusive no dia que o painel mostra.',
+        solucao:  'A leitura limpa a latitude com espaço na frente e converte o horário. A intensidade usa o FRP, preenchido em cerca de 97% das linhas, e dado ausente aparece como ausente, nunca como zero. A tela trata arquivo do dia ainda não publicado, formato alterado, dia sem foco e FRP parcial. Sem back-end: o servidor do INPE libera CORS.',
+        prova:    '57 testes automatizados (22 só na leitura do arquivo) e 1 teste contra o servidor real do INPE',
       },
       transkriptorsec: {
         contexto: 'Projeto pessoal · IA',
@@ -75,17 +75,17 @@ export const translations = {
         prova:    'A separação de falantes foi medida com gabarito, ficou perto do acaso e está documentada como limitação',
       },
       frequencia: {
-        contexto: 'Android · em uso num celular real',
+        contexto: 'Projeto pessoal · Android',
         resumo:   'App Android que avisa quantas faltas ainda cabem em cada disciplina da faculdade.',
         desafio:  'Cada disciplina tem regra própria de faltas, os lembretes precisam sobreviver a reinício e troca de fuso, e reinstalar o app não pode apagar o histórico de quem usa.',
-        solucao:  'Regras de faltas como funções puras, sem Android, testadas na JVM. Room e DataStore no aparelho, lembretes com WorkManager, injeção de dependência manual. O primeiro APK já saiu assinado com a chave de produção, para as atualizações não exigirem desinstalar.',
+        solucao:  'Feito para uma pessoa que usa no dia a dia. Regras de faltas como funções puras, sem Android, testadas na JVM. Room e DataStore no aparelho, lembretes com WorkManager, injeção de dependência manual. O primeiro APK já saiu assinado com a chave de produção, para as atualizações não exigirem desinstalar.',
         prova:    '32 testes na JVM e 91 testes instrumentados de tela e banco',
       },
       'smt-pulse': {
         contexto: 'Projeto pessoal · indústria',
-        resumo:   'Rastreia lotes numa linha de montagem de placas eletrônicas e calcula a eficiência (OEE).',
-        desafio:  'Um lote não pode pular etapa (SMT, SPI, refusão, AOI, ICT, FCT), e o painel não pode inventar número quando a linha não produziu nada.',
-        solucao:  'API em NestJS com Prisma e PostgreSQL libera as seis etapas em ordem. O OEE sai dos registros das últimas 8 horas e, sem produção, a tela diz "sem dados". A rastreabilidade consulta o histórico gravado pelo número do lote.',
+        resumo:   'Rastreia lotes numa linha de montagem de placas eletrônicas e calcula a eficiência da linha (OEE).',
+        desafio:  'Um lote não pode pular nenhuma das seis etapas da linha, e o painel não pode inventar número quando a linha não produziu nada.',
+        solucao:  'API em NestJS com Prisma e PostgreSQL libera as seis etapas (SMT, SPI, refusão, AOI, ICT, FCT) em ordem. O OEE sai dos registros das últimas 8 horas e, sem produção, a tela diz "sem dados". A rastreabilidade consulta o histórico gravado pelo número do lote.',
         prova:    'Testes com Jest, banco em Docker e migration SQL versionada',
       },
       sisvac: {
@@ -93,7 +93,7 @@ export const translations = {
         resumo:   'Gestão de férias e afastamentos de servidores públicos, com aprovação por gestor e relatórios em PDF.',
         desafio:  'Trocar planilha e papel por um fluxo com hierarquia: quem pede, quem aprova e quem só consulta, seguindo a Lei estadual 1.762 do Amazonas.',
         solucao:  'Monorepo com Turborepo, Next.js no front e NestJS na API, permissões por nível de gestão e PDF gerado por stream. A demo apaga e recria os dados todo dia pelo CI.',
-        prova:    'Demo ao vivo: dá para criar uma conta e testar',
+        prova:    'Demo pública com os dados apagados e recriados todo dia pelo CI; dá para criar uma conta e testar',
       },
     },
     estudos: {
@@ -113,10 +113,11 @@ export const translations = {
         {
           periodo: 'fev 2026 – nov 2026',
           cargo:   'Estagiário de desenvolvimento',
-          empresa: 'AIONS Corp · Manaus, AM',
+          empresa: 'AIONS · Manaus, AM',
+          tags:    ['React', 'TypeScript', 'Supabase', 'PostgreSQL', 'n8n', 'Vitest', 'Playwright'],
           pontos: [
-            'ITs Hub, em produção nos setores de SESMT, TI e DP: revisão e aprovação de documentos por setor, análise com IA e busca semântica com embeddings (React, TypeScript, Supabase).',
-            'Validador de remessas Pix e CNAB240 em TypeScript: 44 tipos de inconsistência em três níveis de gravidade, aplicado a 76 remessas de folha. Regras testadas com Vitest e conferência no portal do banco automatizada com Playwright.',
+            'ITs Hub, sistema de documentos internos em produção em três setores (SESMT, TI e DP): revisão e aprovação por setor, análise com IA e busca por significado com embeddings.',
+            'Validador dos arquivos de pagamento da folha (Pix e CNAB240): acha 44 tipos de inconsistência em três níveis de gravidade e foi usado em 76 remessas. Regras testadas com Vitest; a conferência no portal do banco foi automatizada com Playwright.',
             'Mais de 20 fluxos em n8n integrando Monday.com e APIs REST e GraphQL, como a autorização de solicitações com leitura de documentos por IA.',
             'Auditoria de pessoal que cruza TOTVS RM e Monday.com em PostgreSQL e mostra só as exceções.',
           ],
@@ -125,6 +126,7 @@ export const translations = {
           periodo: 'abr 2024 – ago 2024',
           cargo:   'Estagiário de TI',
           empresa: 'Innovatech · Manaus, AM',
+          tags:    ['HTML', 'CSS', 'JavaScript'],
           pontos: [
             'Suporte N1 e gestão de acessos.',
             'Treinamentos de HTML, CSS e JavaScript.',
@@ -141,20 +143,21 @@ export const translations = {
       grupos: {
         web:     'Web e APIs',
         android: 'Android',
-        ia:      'IA e automação',
+        ia:      'Automação e integração',
         dados:   'Dados, testes e entrega',
+        estudo:  'Estudando, ainda sem projeto publicado aqui',
       },
     },
     formacao: {
       label:   'Estudo',
       heading: ['Forma', 'ção'],
       cursos: [
-        { titulo: 'Análise e Desenvolvimento de Sistemas', local: 'Fametro', quando: 'conclusão em dez/2026' },
-        { titulo: 'Ciência da Computação',                 local: 'Fametro', quando: '4º período' },
+        { titulo: 'Análise e Desenvolvimento de Sistemas (tecnólogo)', local: 'Fametro', quando: 'conclusão em dez/2026' },
+        { titulo: 'Ciência da Computação (bacharelado)', local: 'Fametro', quando: 'cursando o 4º período' },
       ],
       extrasTitulo: 'Cursos',
       extras: [
-        'Alura, out/2025 a jul/2026: Agentes de IA (234 h), Especialista em IA (157 h), Back-End Python (504 h), Flutter (348 h)',
+        'Alura, out/2025 a jul/2026: formações em Agentes de IA, Especialista em IA, Back-End Python e Flutter',
         'Samsung Ocean, Jornada Android (SiDi), set/2026',
       ],
       idiomasTitulo: 'Idiomas',
@@ -197,7 +200,7 @@ export const translations = {
     hero: {
       selo:    'Open to junior roles',
       papel:   'Junior full-stack developer · Android · Applied AI',
-      frase:   'I build software that holds up in real use: an app that works with no signal, a dashboard that copes with dirty data, AI running in the browser. Every project here has a demo or source code, and the tests that prove what it does.',
+      frase:   'Web, Android and AI automation. Below, projects with a demo or source code and proof you can check: an app that works with no signal, a dashboard that copes with dirty public data, AI running in the browser.',
       fatos: [
         { rot: 'Based in',   val: 'Manaus, Brazil · open to relocating to Campinas or São Paulo' },
         { rot: 'Education',  val: 'Systems Analysis and Development, Fametro, graduating Dec 2026' },
@@ -212,7 +215,7 @@ export const translations = {
     projetos: {
       label:   'My own work',
       heading: ['Featured', 'projects'],
-      intro:   'Six projects I built from scratch. For each one: the problem, the hard part and the proof.',
+      intro:   'Six projects of mine. For each one: the problem, the hard part and the proof.',
       desafio: 'The hard part',
       solucao: 'How I solved it',
       prova:   'Proof',
@@ -231,16 +234,16 @@ export const translations = {
       fitsec: {
         contexto: 'Personal project · PWA',
         resumo:   'Workout app that keeps working at a gym with no internet.',
-        desafio:  'The gym has no signal and iOS kills the app on every app switch. Starting from scratch becomes the most common path, and navigator.onLine reports online on bad 4G.',
+        desafio:  'The gym has no signal and iOS kills the app on every app switch. Starting from scratch becomes the common case, and the browser reports online even on bad 4G (navigator.onLine).',
         solucao:  'Reads come from IndexedDB first and the server second, with no loading screen. A workout is saved on the device instantly and leaves through a sync queue; reads and writes have a 6-second ceiling, and going over it sends the operation to the queue, not to an error screen. Rest time goes to the native iPhone timer through the Shortcuts app.',
-        prova:    '104 tests covering the sync queue and the timers',
+        prova:    '104 automated tests on the sync queue and the timers',
       },
       'queimadas-am': {
         contexto: 'Personal project · open data',
         resumo:   'Dashboard of wildfire hotspots in the Amazonas state, reading public INPE data straight from the browser.',
-        desafio:  'The data is dirty and changes without notice: latitude with a leading space, GMT timestamps in a UTC−4 state, one fire counted several times because several satellites see it, and columns empty for entire days, including the day the dashboard shows.',
-        solucao:  'Intensity relies on FRP, present in about 97% of rows, and missing data is shown as missing, never as zero. The UI handles a file not published yet, a changed format, a day with no hotspots and partial FRP. No back-end: the INPE server allows CORS.',
-        prova:    '57 offline tests, 22 in the parser alone, plus 1 contract test against the INPE server',
+        desafio:  'The public data is dirty and changes without notice: timestamps in another time zone (GMT in a UTC−4 state), one fire counted several times because several satellites see it, and columns empty for entire days, including the day the dashboard shows.',
+        solucao:  'Parsing cleans latitudes with a leading space and converts timestamps. Intensity relies on FRP, present in about 97% of rows, and missing data is shown as missing, never as zero. The UI handles a file not published yet, a changed format, a day with no hotspots and partial FRP. No back-end: the INPE server allows CORS.',
+        prova:    '57 automated tests (22 on file parsing alone) plus 1 test against the live INPE server',
       },
       transkriptorsec: {
         contexto: 'Personal project · AI',
@@ -250,17 +253,17 @@ export const translations = {
         prova:    'Speaker separation was measured against ground truth, landed near chance and is documented as a limitation',
       },
       frequencia: {
-        contexto: 'Android · used daily on a real phone',
+        contexto: 'Personal project · Android',
         resumo:   'Android app that tells how many absences are still allowed in each college course.',
         desafio:  'Each course has its own absence rule, reminders must survive reboots and time zone changes, and reinstalling must never wipe the user history.',
-        solucao:  'Absence rules as pure functions with no Android dependency, tested on the JVM. Room and DataStore on the device, reminders with WorkManager, hand-written dependency injection. The first APK already shipped signed with the release key, so updates never require uninstalling.',
+        solucao:  'Built for one person who uses it daily. Absence rules as pure functions with no Android dependency, tested on the JVM. Room and DataStore on the device, reminders with WorkManager, hand-written dependency injection. The first APK already shipped signed with the release key, so updates never require uninstalling.',
         prova:    '32 JVM tests and 91 instrumented UI and database tests',
       },
       'smt-pulse': {
         contexto: 'Personal project · manufacturing',
         resumo:   'Tracks batches on an electronics assembly line and computes equipment efficiency (OEE).',
-        desafio:  'A batch must never skip a stage (SMT, SPI, reflow, AOI, ICT, FCT), and the dashboard must not make up numbers when the line produced nothing.',
-        solucao:  'A NestJS API with Prisma and PostgreSQL releases the six stages in order. OEE comes from the last 8 hours of records and, with no production, the UI says "no data". Traceability queries the stored history by batch number.',
+        desafio:  'A batch must never skip any of the six line stages, and the dashboard must not make up numbers when the line produced nothing.',
+        solucao:  'A NestJS API with Prisma and PostgreSQL releases the six stages (SMT, SPI, reflow, AOI, ICT, FCT) in order. OEE comes from the last 8 hours of records and, with no production, the UI says "no data". Traceability queries the stored history by batch number.',
         prova:    'Jest tests, database in Docker and a versioned SQL migration',
       },
       sisvac: {
@@ -268,7 +271,7 @@ export const translations = {
         resumo:   'Vacation and leave management for public servants, with manager approval and PDF reports.',
         desafio:  'Replacing spreadsheets and paper with a hierarchical flow: who requests, who approves and who only reads, following Amazonas state law 1,762.',
         solucao:  'Turborepo monorepo, Next.js front-end and NestJS API, permissions by management level and PDFs generated as streams. The demo data is wiped and reseeded daily by CI.',
-        prova:    'Live demo: you can create an account and try it',
+        prova:    'Public demo whose data CI wipes and reseeds daily; you can create an account and try it',
       },
     },
     estudos: {
@@ -288,10 +291,11 @@ export const translations = {
         {
           periodo: 'Feb 2026 – Nov 2026',
           cargo:   'Software development intern',
-          empresa: 'AIONS Corp · Manaus, Brazil',
+          empresa: 'AIONS · Manaus, Brazil',
+          tags:    ['React', 'TypeScript', 'Supabase', 'PostgreSQL', 'n8n', 'Vitest', 'Playwright'],
           pontos: [
-            'ITs Hub, in production in the safety, IT and HR departments: document review and approval by department, AI analysis and semantic search with embeddings (React, TypeScript, Supabase).',
-            'Pix and CNAB240 payment file validator in TypeScript: 44 kinds of inconsistency in three severity levels, applied to 76 payroll files. Rules tested with Vitest and the bank portal check automated with Playwright.',
+            'ITs Hub, an internal document system in production in three departments (safety, IT and HR): review and approval by department, AI analysis and meaning-based search with embeddings.',
+            'Validator for payroll payment files (Pix and CNAB240): finds 44 kinds of inconsistency in three severity levels and was used on 76 files. Rules tested with Vitest; the bank portal check was automated with Playwright.',
             'More than 20 n8n workflows integrating Monday.com with REST and GraphQL APIs, such as request authorization with AI document reading.',
             'Staff audit that cross-checks TOTVS RM and Monday.com in PostgreSQL and shows only the exceptions.',
           ],
@@ -300,6 +304,7 @@ export const translations = {
           periodo: 'Apr 2024 – Aug 2024',
           cargo:   'IT intern',
           empresa: 'Innovatech · Manaus, Brazil',
+          tags:    ['HTML', 'CSS', 'JavaScript'],
           pontos: [
             'Level 1 support and access management.',
             'HTML, CSS and JavaScript training sessions.',
@@ -316,20 +321,21 @@ export const translations = {
       grupos: {
         web:     'Web and APIs',
         android: 'Android',
-        ia:      'AI and automation',
+        ia:      'Automation and integration',
         dados:   'Data, testing and delivery',
+        estudo:  'Studying, no published project here yet',
       },
     },
     formacao: {
       label:   'Study',
       heading: ['Educa', 'tion'],
       cursos: [
-        { titulo: 'Systems Analysis and Development', local: 'Fametro', quando: 'graduating Dec 2026' },
-        { titulo: 'Computer Science',                 local: 'Fametro', quando: '4th semester' },
+        { titulo: 'Systems Analysis and Development (technologist degree)', local: 'Fametro', quando: 'graduating Dec 2026' },
+        { titulo: 'Computer Science (bachelor)', local: 'Fametro', quando: 'currently in 4th semester' },
       ],
       extrasTitulo: 'Courses',
       extras: [
-        'Alura, Oct 2025 to Jul 2026: AI Agents (234 h), AI Specialist (157 h), Python Back-End (504 h), Flutter (348 h)',
+        'Alura, Oct 2025 to Jul 2026: AI Agents, AI Specialist, Python Back-End and Flutter tracks',
         'Samsung Ocean, Android Journey (SiDi), Sep 2026',
       ],
       idiomasTitulo: 'Languages',

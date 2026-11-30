@@ -21,11 +21,20 @@ export const DESTAQUES = [
   {
     id: 'fitsec',
     titulo: 'FitSec',
-    capa: { ...img('fitsec'), largura: 1280, altura: 720 },
+    capa: { ...img('fitsec'), largura: 1280, altura: 720, zoom: 1.9, foco: '50% 45%' },
     imagens: [img('fitsec')],
     tecnologias: ['Next.js', 'TypeScript', 'Supabase', 'IndexedDB', 'PWA'],
     demo: 'https://fitsec.vercel.app',
     repo: null, // repositório privado: o botão levaria a um 404
+  },
+  {
+    id: 'sisvac',
+    titulo: 'SISVAC',
+    capa: { ...img('sisvacv2_1'), largura: 1869, altura: 936, foco: 'left top', zoom: 1.35 },
+    imagens: [img('sisvacv2_1'), img('sisvacv2_2'), img('sisvacv2_0')],
+    tecnologias: ['Next.js', 'NestJS', 'TypeScript', 'PostgreSQL', 'Turborepo'],
+    demo: 'https://sisvac-cecon-web.vercel.app/auth/login',
+    repo: 'https://github.com/SecVergueiro/sisvac-cecon',
   },
   {
     id: 'queimadas-am',
@@ -62,15 +71,6 @@ export const DESTAQUES = [
     tecnologias: ['Angular', 'NestJS', 'Prisma', 'PostgreSQL', 'Jest', 'Docker'],
     demo: null,
     repo: 'https://github.com/SecVergueiro/smt-pulse',
-  },
-  {
-    id: 'sisvac',
-    titulo: 'SISVAC',
-    capa: { ...img('sisvacv2_1'), largura: 1869, altura: 936, foco: 'left top' },
-    imagens: [img('sisvacv2_1'), img('sisvacv2_2'), img('sisvacv2_0')],
-    tecnologias: ['Next.js', 'NestJS', 'TypeScript', 'PostgreSQL', 'Turborepo'],
-    demo: 'https://sisvac-cecon-web.vercel.app/auth/login',
-    repo: 'https://github.com/SecVergueiro/sisvac-cecon',
   },
 ]
 
@@ -116,11 +116,10 @@ export const STACK = [
   {
     grupo: 'ia',
     itens: [
-      { nome: 'Python',    icon: 'python-plain', cor: '#6aa5d8' },
-      { nome: 'n8n',       icon: 'n8n',          cor: '#ff6d8f' },
-      { nome: 'LangChain', icon: null },
-      { nome: 'LangGraph', icon: null },
-      { nome: 'Django',    icon: 'django-plain', cor: '#4fc08d' },
+      { nome: 'n8n',        icon: 'n8n', cor: '#ff6d8f' },
+      { nome: 'Monday.com', icon: null },
+      { nome: 'APIs REST e GraphQL', icon: null },
+      { nome: 'Embeddings', icon: null },
     ],
   },
   {
@@ -133,6 +132,17 @@ export const STACK = [
       { nome: 'Playwright', icon: 'playwright-plain', cor: '#5cc260' },
       { nome: 'Docker',     icon: 'docker-plain',     cor: '#4aa8f0' },
       { nome: 'Git',        icon: 'git-plain',        cor: '#F05032' },
+    ],
+  },
+  {
+    grupo: 'estudo',
+    estudo: true,
+    itens: [
+      { nome: 'Python',    icon: 'python-plain', cor: '#6aa5d8' },
+      { nome: 'Django',    icon: 'django-plain', cor: '#4fc08d' },
+      { nome: 'LangChain', icon: null },
+      { nome: 'LangGraph', icon: null },
+      { nome: 'Flutter',   icon: null },
     ],
   },
 ]

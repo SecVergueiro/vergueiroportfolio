@@ -1,9 +1,10 @@
 .footer {
   border-top: 1px solid var(--line);
   padding: 2rem;
-  display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
   max-width: calc(var(--max) + 4rem); margin: 0 auto;
   font-size: .88rem; color: var(--text-3);
 }
 .nome { color: var(--text-2); }
-.quote { font-family: var(--f-mono); font-size: .8rem; font-style: italic; }
+.marca { font-family: var(--f-display); font-size: 1.4rem; color: var(--text-2); letter-spacing: .06em; }
+.marca b { font-weight: 400; color: var(--red-hi); }

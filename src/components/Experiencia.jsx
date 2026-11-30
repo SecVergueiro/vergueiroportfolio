@@ -13,6 +13,11 @@ function Item({ e }) {
         <ul className={styles.pontos}>
           {e.pontos.map(p => <li key={p}>{p}</li>)}
         </ul>
+        {e.tags?.length > 0 && (
+          <ul className={styles.tags}>
+            {e.tags.map(t => <li key={t} className="chip">{t}</li>)}
+          </ul>
+        )}
       </div>
     </li>
   )
@@ -32,18 +37,18 @@ export default function Experiencia() {
         </div>
 
         <ol className={styles.linha}>
-          {x.itens.map(e => <Item key={e.empresa} e={e} />)}
-        </ol>
-
-        <div className={styles.fora}>
-          <p className={styles.foraRot}>{x.outras}</p>
+          <Item e={x.itens[0]} />
           {x.fora.map(f => (
-            <p key={f.empresa} className={styles.foraItem}>
-              <span className={styles.foraPeriodo}>{f.periodo}</span>
-              <span>{f.cargo} · {f.empresa}</span>
-            </p>
+            <li key={f.empresa} className={`${styles.item} ${styles.fora}`}>
+              <p className={styles.periodo}>{f.periodo}</p>
+              <div>
+                <p className={styles.foraRot}>{x.outras}</p>
+                <p className={styles.foraTexto}>{f.cargo} · {f.empresa}</p>
+              </div>
+            </li>
           ))}
-        </div>
+          {x.itens.slice(1).map(e => <Item key={e.empresa} e={e} />)}
+        </ol>
       </div>
     </section>
   )
