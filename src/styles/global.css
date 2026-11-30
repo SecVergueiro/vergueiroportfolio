@@ -116,7 +116,7 @@ button { font: inherit; color: inherit; }
   line-height: .92; letter-spacing: .02em;
   color: var(--text);
 }
-.sec-heading span { color: var(--red-hi); text-shadow: 0 0 28px rgba(255,68,71,.35); }
+.sec-heading span { color: var(--red-hi); }
 
 .sec-intro {
   color: var(--text-2); max-width: 46rem; margin-top: 1.1rem; font-size: 1.05rem;

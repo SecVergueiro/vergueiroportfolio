@@ -54,6 +54,13 @@ function Destaque({ projeto, txt, abrir, lang }) {
           <p className={styles.desafio}>{projeto.desafio}</p>
         </div>
 
+        {projeto.troca && (
+          <div className={styles.bloco}>
+            <p className={styles.rotulo}>{txt.troca}</p>
+            <p className={styles.desafio}>{projeto.troca}</p>
+          </div>
+        )}
+
         <div className={styles.prova}>
           <span className={styles.provaRot}>{txt.prova}</span>
           <p>{projeto.prova}</p>
@@ -100,6 +107,11 @@ function Outros({ txt, abrir }) {
       <ul className={styles.outrosLista}>
         {lista.map(proj => (
           <li key={proj.id} className={styles.outro}>
+            {proj.capa && (
+              <img className={styles.outroImg} src={proj.capa.src} alt="" loading="lazy" decoding="async"
+                width={proj.capa.largura} height={proj.capa.altura}
+                style={{ objectPosition: proj.capa.foco || 'left top' }} />
+            )}
             <div>
               <p className={styles.contexto}>{proj.contexto}</p>
               <p className={styles.outroTitulo}>{proj.titulo}</p>

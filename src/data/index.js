@@ -21,8 +21,8 @@ export const DESTAQUES = [
   {
     id: 'queimadas-am',
     titulo: 'Queimadas AM',
-    capa: { ...img('queimadas-am2'), largura: 2560, altura: 1660 },
-    imagens: [img('queimadas-am2'), img('queimadas-am')],
+    capa: { ...img('queimadas-mapa'), largura: 840, altura: 672 },
+    imagens: [img('queimadas-mapa'), img('queimadas-am2'), img('queimadas-am')],
     tecnologias: ['Angular', 'TypeScript', 'Signals', 'Vitest'],
     demo: 'https://queimadas-am-sec.vercel.app',
     repo: 'https://github.com/SecVergueiro/queimadas-am-sec',
@@ -53,6 +53,11 @@ export const DESTAQUES = [
     repo: 'https://github.com/SecVergueiro/transkriptorsec',
     testes: 'https://github.com/SecVergueiro/transkriptorsec/blob/HEAD/lib/exporters.test.ts',
   },
+]
+
+// Projetos próprios sem prova aberta equivalente (repositório privado ou poucos testes):
+// aparecem numa lista compacta, sem caixa de prova.
+export const OUTROS = [
   {
     id: 'smt-pulse',
     titulo: 'SMT Pulse',
@@ -65,11 +70,6 @@ export const DESTAQUES = [
     repo: 'https://github.com/SecVergueiro/smt-pulse',
     testes: 'https://github.com/SecVergueiro/smt-pulse/blob/HEAD/apps/api/src/production/production.service.spec.ts',
   },
-]
-
-// Projetos próprios sem prova aberta equivalente (repositório privado ou poucos testes):
-// aparecem numa lista compacta, sem caixa de prova.
-export const OUTROS = [
   {
     id: 'sisvac',
     titulo: 'SISVAC',

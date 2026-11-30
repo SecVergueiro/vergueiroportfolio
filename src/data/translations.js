@@ -22,7 +22,7 @@ export const translations = {
     hero: {
       selo:    'Aberto a vagas júnior',
       papel:   'Desenvolvedor full-stack júnior · Android · IA aplicada',
-      frase:   'No estágio da AIONS validei os arquivos de pagamento da folha e automatizei processos com n8n e IA. Nos projetos abaixo, todos com código aberto e testes: um app Android que funciona offline, um painel que lida com dado público sujo e IA rodando no navegador.',
+      frase:   'No estágio da AIONS construí o validador dos arquivos de pagamento da folha (Pix e CNAB240) e automatizei processos com n8n e IA. Os três projetos em destaque têm código aberto e testes: um app Android de controle de faltas, um painel de queimadas com dado público do INPE e um transcritor que roda o modelo de IA no navegador.',
       fatos: [
         { rot: 'Base',        val: 'Manaus, AM, Brasil' },
         { rot: 'Formação',    val: 'ADS na Fametro, conclusão em dez/2026' },
@@ -37,9 +37,10 @@ export const translations = {
     projetos: {
       label:   'Trabalho próprio',
       heading: ['Projetos', 'em destaque'],
-      intro:   'Quatro projetos meus, com código aberto e testes. Em cada um: o problema, a parte difícil e a prova.',
+      intro:   'Três projetos meus, com código aberto e testes. Em cada um: o problema, a parte difícil, a troca que fiz e a prova.',
       desafio: 'A parte difícil',
       solucao: 'Como resolvi',
+      troca:   'A troca',
       prova:   'Prova',
       demo:    'Abrir demo',
       codigo:  'Ver código',
@@ -60,16 +61,18 @@ export const translations = {
         resumo:   'App de treino que continua funcionando na academia sem internet.',
         desafio:  'Na academia não tem sinal e o iPhone fecha o app a cada troca de tela. Abrir do zero vira o caso mais comum, e o navegador diz que está online mesmo com o 4G ruim.',
         solucao:  'Leitura primeiro do IndexedDB e depois do servidor, sem tela de carregando. O treino grava no aparelho na hora e sai por uma fila de sincronização; como o navigator.onLine não é confiável, leitura e escrita têm teto de 6 segundos, e passar dele manda para a fila, não para uma tela de erro. O descanso vai para o timer nativo do iPhone pelo app Atalhos.',
-        prova:    '104 testes automatizados na fila de sincronização e nos timers',
+        prova:    'Código e testes em repositório privado',
       },
       'queimadas-am': {
+        troca:    'Sem back-end em vez de API própria, porque o servidor do INPE libera CORS. O custo: o painel depende do formato do INPE, e por isso existe o teste de contrato que quebra se o cabeçalho mudar.',
         contexto: 'Projeto pessoal · dados abertos',
         resumo:   'Painel dos focos de calor no Amazonas, com o dado público do INPE lido direto no navegador.',
         desafio:  'O dado público chega sujo e muda sem aviso: horário em outro fuso (GMT num estado UTC−4), o mesmo incêndio contado várias vezes porque vários satélites o veem e colunas vazias em dias inteiros, inclusive no dia que o painel mostra.',
-        solucao:  'A leitura limpa a latitude com espaço na frente e converte o horário. A intensidade usa o FRP, preenchido em cerca de 97% das linhas, e dado ausente aparece como ausente, nunca como zero. A tela trata arquivo do dia ainda não publicado, formato alterado, dia sem foco e FRP parcial. Sem back-end: o servidor do INPE libera CORS.',
+        solucao:  'A leitura limpa a latitude com espaço na frente e converte o horário. A intensidade usa o FRP, preenchido em cerca de 97% das linhas, e dado ausente aparece como ausente, nunca como zero. A tela trata arquivo do dia ainda não publicado, formato alterado, dia sem foco e FRP parcial.',
         prova:    '57 testes automatizados (22 só na leitura do arquivo) e 1 teste contra o servidor real do INPE',
       },
       transkriptorsec: {
+        troca:    'Rodar no navegador custa um download do modelo na primeira vez (o Base tem cerca de 90 MB) e deixa a velocidade por conta do computador de quem usa. Em troca, nenhuma API cobra por minuto e o áudio não sai da máquina.',
         contexto: 'Projeto pessoal · IA',
         resumo:   'Transcreve áudio com o Whisper rodando no próprio navegador. O arquivo não sai do computador.',
         desafio:  'Rodar um modelo de IA no navegador sem travar a tela durante um áudio longo e sem pagar API.',
@@ -77,10 +80,11 @@ export const translations = {
         prova:    '36 testes automatizados (exportação, áudio e separação de falantes). A separação de falantes foi medida com gabarito, ficou perto do acaso e está documentada como limitação',
       },
       frequencia: {
+        troca:    'Injeção de dependência manual em vez de Hilt: são dois objetos (banco e preferências), e um framework traria geração de código e tempo de build sem tirar complexidade real.',
         contexto: 'Projeto pessoal · Android',
         resumo:   'App Android que avisa quantas faltas ainda cabem em cada disciplina da faculdade.',
         desafio:  'Cada disciplina tem regra própria de faltas, os lembretes precisam sobreviver a reinício e troca de fuso, e reinstalar o app não pode apagar o histórico de quem usa.',
-        solucao:  'Está instalado e em uso no celular de uma pessoa. Regras de faltas como funções puras, sem Android, testadas na JVM. Room e DataStore no aparelho, lembretes com WorkManager, injeção de dependência manual. O primeiro APK já saiu assinado com a chave de produção, para as atualizações não exigirem desinstalar.',
+        solucao:  'Regras de faltas como funções puras, sem Android, testadas na JVM. Room e DataStore no aparelho, lembretes com WorkManager, injeção de dependência manual. O primeiro APK já saiu assinado com a chave de produção, para as atualizações não exigirem desinstalar.',
         prova:    '32 testes na JVM e 91 testes instrumentados de tela e banco',
       },
       'smt-pulse': {
@@ -88,7 +92,7 @@ export const translations = {
         resumo:   'Rastreia lotes numa linha de montagem de placas eletrônicas e calcula a eficiência da linha (OEE).',
         desafio:  'Um lote não pode pular nenhuma das seis etapas da linha, e o painel não pode inventar número quando a linha não produziu nada.',
         solucao:  'API em NestJS com Prisma e PostgreSQL libera as seis etapas (SMT, SPI, refusão, AOI, ICT, FCT) em ordem. O OEE sai dos registros das últimas 8 horas e, sem produção, a tela diz "sem dados". A rastreabilidade consulta o histórico gravado pelo número do lote.',
-        prova:    '5 testes Jest das regras de apontamento e do cálculo do OEE; banco em Docker com migration SQL versionada',
+        prova:    '5 testes Jest: validação do apontamento e fórmula do OEE. A regra de ordem das etapas está no serviço e ainda não tem teste próprio',
       },
       sisvac: {
         contexto: 'TCC reformulado · full-stack',
@@ -100,7 +104,7 @@ export const translations = {
     },
     outros: {
       heading: 'Outros projetos',
-      intro:   'Também meus, mas sem a mesma prova aberta: um com o repositório privado, outro com poucos testes.',
+      intro:   'Também meus, com menos prova aberta: poucos testes ou repositório privado.',
     },
     estudos: {
       label:   'Cursos',
@@ -206,12 +210,12 @@ export const translations = {
     hero: {
       selo:    'Open to junior roles',
       papel:   'Junior full-stack developer · Android · Applied AI',
-      frase:   'In my AIONS internship I validated payroll payment files and automated processes with n8n and AI. In the projects below, all with open source code and tests: an Android app that works offline, a dashboard that copes with dirty public data and AI running in the browser.',
+      frase:   'In my AIONS internship I built the validator for payroll payment files (Pix and CNAB240) and automated processes with n8n and AI. The three featured projects have open source code and tests: an Android absence tracker, a wildfire dashboard on public INPE data and a transcriber that runs the AI model in the browser.',
       fatos: [
         { rot: 'Based in',   val: 'Manaus, AM, Brazil' },
         { rot: 'Education',  val: 'Systems Analysis and Development, Fametro, graduating Dec 2026' },
         { rot: 'Experience', val: 'Software development intern at AIONS, Feb to Nov 2026' },
-        { rot: 'Languages',  val: 'Portuguese (native), English (advanced)' },
+        { rot: 'Languages',  val: 'Portuguese (native), English (advanced), Spanish (intermediate)' },
       ],
       verProjetos: 'See projects',
       baixarCV:    'Download résumé',
@@ -221,9 +225,10 @@ export const translations = {
     projetos: {
       label:   'My own work',
       heading: ['Featured', 'projects'],
-      intro:   'Four projects of mine, with open source code and tests. For each one: the problem, the hard part and the proof.',
+      intro:   'Three projects of mine, with open source code and tests. For each one: the problem, the hard part, the trade-off and the proof.',
       desafio: 'The hard part',
       solucao: 'How I solved it',
+      troca:   'The trade-off',
       prova:   'Proof',
       demo:    'Open demo',
       codigo:  'View code',
@@ -244,16 +249,18 @@ export const translations = {
         resumo:   'Workout app that keeps working at a gym with no internet.',
         desafio:  'The gym has no signal and iOS kills the app on every app switch. Starting from scratch becomes the common case, and the browser reports online even on bad 4G.',
         solucao:  'Reads come from IndexedDB first and the server second, with no loading screen. A workout is saved on the device instantly and leaves through a sync queue; since navigator.onLine is unreliable, reads and writes have a 6-second ceiling, and going over it sends the operation to the queue, not to an error screen. Rest time goes to the native iPhone timer through the Shortcuts app.',
-        prova:    '104 automated tests on the sync queue and the timers',
+        prova:    'Source code and tests in a private repository',
       },
       'queimadas-am': {
+        troca:    'No back-end instead of my own API, because the INPE server allows CORS. The cost: the dashboard depends on the INPE format, which is why the contract test breaks if the header changes.',
         contexto: 'Personal project · open data',
         resumo:   'Dashboard of wildfire hotspots in the Amazonas state, reading public INPE data straight from the browser.',
         desafio:  'The public data is dirty and changes without notice: timestamps in another time zone (GMT in a UTC−4 state), one fire counted several times because several satellites see it, and columns empty for entire days, including the day the dashboard shows.',
-        solucao:  'Parsing cleans latitudes with a leading space and converts timestamps. Intensity relies on FRP, present in about 97% of rows, and missing data is shown as missing, never as zero. The UI handles a file not published yet, a changed format, a day with no hotspots and partial FRP. No back-end: the INPE server allows CORS.',
+        solucao:  'Parsing cleans latitudes with a leading space and converts timestamps. Intensity relies on FRP, present in about 97% of rows, and missing data is shown as missing, never as zero. The UI handles a file not published yet, a changed format, a day with no hotspots and partial FRP.',
         prova:    '57 automated tests (22 on file parsing alone) plus 1 test against the live INPE server',
       },
       transkriptorsec: {
+        troca:    'Running in the browser costs a model download the first time (Base is about 90 MB) and leaves speed to the user\'s computer. In return, no API charges per minute and the audio never leaves the machine.',
         contexto: 'Personal project · AI',
         resumo:   'Transcribes audio with Whisper running inside the browser. The file never leaves the computer.',
         desafio:  'Running an AI model in the browser without freezing the page on a long file and without paying for an API.',
@@ -261,10 +268,11 @@ export const translations = {
         prova:    '36 automated tests (export, audio and speaker separation). Speaker separation was measured against ground truth, landed near chance and is documented as a limitation',
       },
       frequencia: {
+        troca:    'Hand-written dependency injection instead of Hilt: there are two objects (database and preferences), and a framework would add code generation and build time without removing real complexity.',
         contexto: 'Personal project · Android',
         resumo:   'Android app that tells how many absences are still allowed in each college course.',
         desafio:  'Each course has its own absence rule, reminders must survive reboots and time zone changes, and reinstalling must never wipe the user history.',
-        solucao:  'It is installed and in daily use on one person\'s phone. Absence rules as pure functions with no Android dependency, tested on the JVM. Room and DataStore on the device, reminders with WorkManager, hand-written dependency injection. The first APK already shipped signed with the release key, so updates never require uninstalling.',
+        solucao:  'Absence rules as pure functions with no Android dependency, tested on the JVM. Room and DataStore on the device, reminders with WorkManager, hand-written dependency injection. The first APK already shipped signed with the release key, so updates never require uninstalling.',
         prova:    '32 JVM tests and 91 instrumented UI and database tests',
       },
       'smt-pulse': {
@@ -272,7 +280,7 @@ export const translations = {
         resumo:   'Tracks batches on an electronics assembly line and computes equipment efficiency (OEE).',
         desafio:  'A batch must never skip any of the six line stages, and the dashboard must not make up numbers when the line produced nothing.',
         solucao:  'A NestJS API with Prisma and PostgreSQL releases the six stages (SMT, SPI, reflow, AOI, ICT, FCT) in order. OEE comes from the last 8 hours of records and, with no production, the UI says "no data". Traceability queries the stored history by batch number.',
-        prova:    '5 Jest tests on the production-entry rules and the OEE formula; database in Docker with a versioned SQL migration',
+        prova:    '5 Jest tests: production-entry validation and the OEE formula. The stage-order rule lives in the service and has no dedicated test yet',
       },
       sisvac: {
         contexto: 'Reworked final-year project · full-stack',
@@ -284,7 +292,7 @@ export const translations = {
     },
     outros: {
       heading: 'Other projects',
-      intro:   'Also mine, but without the same open proof: one has a private repository, the other few tests.',
+      intro:   'Also mine, with less open proof: few tests or a private repository.',
     },
     estudos: {
       label:   'Courses',

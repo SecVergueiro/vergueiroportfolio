@@ -85,3 +85,5 @@
   text-underline-offset: 3px;
 }
 .provaLink svg { width: 14px; height: 14px; }
+
+.troca { margin-top: 1.25rem; color: var(--text-2); font-size: .97rem; }

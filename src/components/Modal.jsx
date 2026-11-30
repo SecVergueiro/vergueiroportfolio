@@ -80,6 +80,13 @@ export default function Modal({ projeto, txt, onClose }) {
               </div>
             </div>
 
+            {projeto.troca && (
+              <div className={styles.troca}>
+                <p className={styles.rotulo}>{txt.troca}</p>
+                <p>{projeto.troca}</p>
+              </div>
+            )}
+
             <div className={styles.prova}>
               <span>{txt.prova}</span>
               <p>{projeto.prova}</p>

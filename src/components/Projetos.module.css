@@ -1,7 +1,8 @@
 .grid {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: grid; grid-template-columns: 1fr;
   gap: 1.75rem; margin-top: 3rem;
 }
+
 
 .card {
   position: relative;
@@ -152,7 +153,8 @@
 .outros { margin-top: 3rem; }
 .outrosTitulo { font-family: var(--f-display); font-weight: 400; font-size: 2rem; }
 .outrosIntro { color: var(--text-2); font-size: .95rem; margin-top: .2rem; }
-.outrosLista { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+.outrosLista { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+.outroImg { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--line); }
 .outro {
   display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;
   background: var(--card); border: 1px solid var(--line); padding: 1.2rem 1.3rem;
@@ -161,3 +163,14 @@
 .outroResumo { color: var(--text-2); font-size: .95rem; margin-top: .35rem; }
 .outroAcoes { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
 @media (max-width: 900px) { .outrosLista { grid-template-columns: 1fr; } }
+
+/* Três destaques: um por linha, print à esquerda e texto à direita.
+   Fica no fim do arquivo para vencer a regra de coluna do .card. */
+@media (min-width: 1000px) {
+  .card { flex-direction: row; align-items: stretch; }
+  .card .capa { flex: 0 0 46%; aspect-ratio: auto; border-bottom: none; border-right: 1px solid var(--line); }
+  .card .capa { overflow: visible; }
+  .card .capa img { position: sticky; top: calc(var(--nav-h) + 1.25rem); height: auto; aspect-ratio: auto; object-fit: contain; transform: none !important; padding: 1.25rem; }
+  .card .capa::after { display: none; }
+  .card .corpo { padding: 1.75rem 2rem 1.9rem; }
+}
