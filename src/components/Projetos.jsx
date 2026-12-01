@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { DESTAQUES, OUTROS, ESTUDOS } from '../data'
 import { useReveal } from '../hooks/useReveal'
 import { useLang } from '../context/LangContext'
-import { IcoCodigo, IcoExterno, IcoMais, IcoMenos } from './Icones'
+import { IcoCodigo, IcoDownload, IcoExterno, IcoMais, IcoMenos } from './Icones'
 import Modal from './Modal'
 import styles from './Projetos.module.css'
 
@@ -84,6 +84,11 @@ function Destaque({ projeto, txt, abrir, lang }) {
           {projeto.demo && (
             <a href={projeto.demo} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm">
               {txt.demo}<IcoExterno />
+            </a>
+          )}
+          {projeto.apk && (
+            <a href={projeto.apk} className="btn btn-primary btn-sm" download>
+              <IcoDownload />{txt.apk}
             </a>
           )}
           {projeto.repo && (

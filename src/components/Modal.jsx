@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { IcoCodigo, IcoExterno, IcoFechar, IcoSeta } from './Icones'
+import { IcoCodigo, IcoDownload, IcoExterno, IcoFechar, IcoSeta } from './Icones'
 import styles from './Modal.module.css'
 
 // <dialog> nativo com showModal(): o navegador cuida de prender o foco, de
@@ -110,6 +110,11 @@ export default function Modal({ projeto, txt, onClose }) {
               {projeto.demo && (
                 <a href={projeto.demo} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm">
                   {txt.demo}<IcoExterno />
+                </a>
+              )}
+              {projeto.apk && (
+                <a href={projeto.apk} className="btn btn-primary btn-sm" download>
+                  <IcoDownload />{txt.apk}
                 </a>
               )}
               {projeto.repo && (

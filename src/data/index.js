@@ -41,6 +41,7 @@ export const DESTAQUES = [
     })),
     tecnologias: ['Kotlin', 'Jetpack Compose', 'Room', 'WorkManager'],
     demo: null,
+    apk: 'https://github.com/SecVergueiro/frequencia-android/releases/download/v0.1.0/frequencia-debug.apk',
     repo: 'https://github.com/SecVergueiro/frequencia-android',
     ci: 'https://github.com/SecVergueiro/frequencia-android/actions/workflows/ci.yml',
     testes: 'https://github.com/SecVergueiro/frequencia-android/tree/HEAD/app/src/test/java/app/frequencia/tracker',
@@ -66,6 +67,7 @@ export const DESTAQUES = [
     tecnologias: ['Next.js', 'TypeScript', 'WebGPU', 'Web Worker', 'Prisma'],
     demo: 'https://transkriptorsec.vercel.app',
     repo: 'https://github.com/SecVergueiro/transkriptorsec',
+    ci: 'https://github.com/SecVergueiro/transkriptorsec/actions/workflows/ci.yml',
     testes: 'https://github.com/SecVergueiro/transkriptorsec/blob/HEAD/lib/exporters.test.ts',
   },
 ]

@@ -49,6 +49,7 @@ export const translations = {
       tecnologias:'Tecnologias',
       verTestes:'Ver os testes no GitHub',
       verCI:    'CI passando',
+      apk:      'Baixar APK',
       privado:  'Código em repositório privado',
       fechar:  'Fechar',
       anterior:'Imagem anterior',
@@ -165,7 +166,7 @@ export const translations = {
       heading: ['Forma', 'ção'],
       cursos: [
         { titulo: 'Análise e Desenvolvimento de Sistemas (tecnólogo)', local: 'Fametro', quando: 'conclusão em dez/2026' },
-        { titulo: 'Ciência da Computação (bacharelado)', local: 'Fametro', quando: 'cursando o 4º período' },
+        { titulo: 'Ciência da Computação (bacharelado)', local: 'Fametro', quando: '4º período, em paralelo ao ADS' },
       ],
       extrasTitulo: 'Cursos',
       extras: [
@@ -239,6 +240,7 @@ export const translations = {
       tecnologias:'Technologies',
       verTestes:'See the tests on GitHub',
       verCI:    'CI passing',
+      apk:      'Download APK',
       privado:  'Source code in a private repository',
       fechar:  'Close',
       anterior:'Previous image',
@@ -355,7 +357,7 @@ export const translations = {
       heading: ['Educa', 'tion'],
       cursos: [
         { titulo: 'Systems Analysis and Development (technologist degree)', local: 'Fametro', quando: 'graduating Dec 2026' },
-        { titulo: 'Computer Science (bachelor)', local: 'Fametro', quando: 'currently in 4th semester' },
+        { titulo: 'Computer Science (bachelor)', local: 'Fametro', quando: '4th semester, alongside the technologist degree' },
       ],
       extrasTitulo: 'Courses',
       extras: [
