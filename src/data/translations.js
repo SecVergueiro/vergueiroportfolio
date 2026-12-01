@@ -77,7 +77,7 @@ export const translations = {
         contexto: 'Projeto pessoal · IA',
         resumo:   'Transcreve áudio com o Whisper rodando no próprio navegador. O arquivo não sai do computador.',
         desafio:  'Rodar um modelo de IA no navegador sem travar a tela durante um áudio longo e sem pagar API.',
-        solucao:  'WebGPU com queda automática para WASM, todo o processamento num Web Worker. Em volta: cadastro completo com Prisma e SQLite, player com forma de onda tirada do PCM, tempos clicáveis e exportação em SRT, VTT e texto.',
+        solucao:  'WebGPU com queda automática para WASM, todo o processamento num Web Worker. Em volta: cadastro completo com Prisma (SQLite local ou Turso), player com forma de onda tirada do PCM, tempos clicáveis e exportação em SRT, VTT e texto.',
         prova:    '36 testes automatizados (exportação, áudio e separação de falantes). A separação de falantes foi medida com gabarito, ficou perto do acaso e está documentada como limitação',
       },
       frequencia: {
@@ -267,7 +267,7 @@ export const translations = {
         contexto: 'Personal project · AI',
         resumo:   'Transcribes audio with Whisper running inside the browser. The file never leaves the computer.',
         desafio:  'Running an AI model in the browser without freezing the page on a long file and without paying for an API.',
-        solucao:  'WebGPU with automatic fallback to WASM, all processing in a Web Worker. Around it: full CRUD with Prisma and SQLite, a player with the waveform taken from the PCM, clickable timestamps and export to SRT, VTT and text.',
+        solucao:  'WebGPU with automatic fallback to WASM, all processing in a Web Worker. Around it: full CRUD with Prisma (local SQLite or Turso), a player with the waveform taken from the PCM, clickable timestamps and export to SRT, VTT and text.',
         prova:    '36 automated tests (export, audio and speaker separation). Speaker separation was measured against ground truth, landed near chance and is documented as a limitation',
       },
       frequencia: {
