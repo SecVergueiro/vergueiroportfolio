@@ -26,6 +26,7 @@ export const DESTAQUES = [
     tecnologias: ['Angular', 'TypeScript', 'Signals', 'Vitest'],
     demo: 'https://queimadas-am-sec.vercel.app',
     repo: 'https://github.com/SecVergueiro/queimadas-am-sec',
+    ci: 'https://github.com/SecVergueiro/queimadas-am-sec/actions/workflows/ci.yml',
     testes: 'https://github.com/SecVergueiro/queimadas-am-sec/blob/HEAD/src/app/core/csv.spec.ts',
   },
   {
@@ -41,7 +42,21 @@ export const DESTAQUES = [
     tecnologias: ['Kotlin', 'Jetpack Compose', 'Room', 'WorkManager'],
     demo: null,
     repo: 'https://github.com/SecVergueiro/frequencia-android',
+    ci: 'https://github.com/SecVergueiro/frequencia-android/actions/workflows/ci.yml',
     testes: 'https://github.com/SecVergueiro/frequencia-android/tree/HEAD/app/src/test/java/app/frequencia/tracker',
+  },
+  {
+    id: 'smt-pulse',
+    titulo: 'SMT Pulse',
+    // Prints da aplicação rodando local com dois lotes de exemplo (30/11/2026);
+    // o OEE da tela é o calculado pela própria API.
+    capa: { ...img('smt-pulse-1'), largura: 1440, altura: 900 },
+    imagens: [img('smt-pulse-1'), img('smt-pulse-2'), img('smt-pulse-3')],
+    tecnologias: ['Angular', 'NestJS', 'Prisma', 'PostgreSQL', 'Jest', 'Docker'],
+    demo: null,
+    repo: 'https://github.com/SecVergueiro/smt-pulse',
+    ci: 'https://github.com/SecVergueiro/smt-pulse/actions/workflows/ci.yml',
+    testes: 'https://github.com/SecVergueiro/smt-pulse/blob/HEAD/apps/api/src/production/production.stage-order.spec.ts',
   },
   {
     id: 'transkriptorsec',
@@ -58,18 +73,6 @@ export const DESTAQUES = [
 // Projetos próprios sem prova aberta equivalente (repositório privado ou poucos testes):
 // aparecem numa lista compacta, sem caixa de prova.
 export const OUTROS = [
-  {
-    id: 'smt-pulse',
-    titulo: 'SMT Pulse',
-    // Prints da aplicação rodando local com dois lotes de exemplo (30/11/2026);
-    // o OEE da tela é o calculado pela própria API.
-    capa: { ...img('smt-pulse-1'), largura: 1440, altura: 900 },
-    imagens: [img('smt-pulse-1'), img('smt-pulse-2'), img('smt-pulse-3')],
-    tecnologias: ['Angular', 'NestJS', 'Prisma', 'PostgreSQL', 'Jest', 'Docker'],
-    demo: null,
-    repo: 'https://github.com/SecVergueiro/smt-pulse',
-    testes: 'https://github.com/SecVergueiro/smt-pulse/blob/HEAD/apps/api/src/production/production.service.spec.ts',
-  },
   {
     id: 'sisvac',
     titulo: 'SISVAC',

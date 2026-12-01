@@ -22,7 +22,7 @@ export const translations = {
     hero: {
       selo:    'Aberto a vagas júnior',
       papel:   'Desenvolvedor full-stack júnior · Android · IA aplicada',
-      frase:   'No estágio da AIONS construí o validador dos arquivos de pagamento da folha (Pix e CNAB240) e automatizei processos com n8n e IA. Os três projetos em destaque têm código aberto e testes: um app Android de controle de faltas, um painel de queimadas com dado público do INPE e um transcritor que roda o modelo de IA no navegador.',
+      frase:   'No estágio da AIONS construí o validador dos arquivos de pagamento da folha (Pix e CNAB240) e automatizei processos com n8n e IA. Os quatro projetos em destaque têm código aberto e testes: um painel de queimadas com dado público do INPE, um app Android de controle de faltas, uma API NestJS que rastreia lotes numa linha de montagem e um transcritor que roda o modelo de IA no navegador.',
       fatos: [
         { rot: 'Base',        val: 'Manaus, AM, Brasil' },
         { rot: 'Formação',    val: 'ADS na Fametro, conclusão em dez/2026' },
@@ -37,7 +37,7 @@ export const translations = {
     projetos: {
       label:   'Trabalho próprio',
       heading: ['Projetos', 'em destaque'],
-      intro:   'Três projetos meus, com código aberto e testes. Em cada um: o problema, a parte difícil, a troca que fiz e a prova.',
+      intro:   'Quatro projetos meus, com código aberto e testes. Em cada um: o problema, a parte difícil, a troca que fiz e a prova.',
       desafio: 'A parte difícil',
       solucao: 'Como resolvi',
       troca:   'A troca',
@@ -48,6 +48,7 @@ export const translations = {
       semPrint:'Sem print ainda',
       tecnologias:'Tecnologias',
       verTestes:'Ver os testes no GitHub',
+      verCI:    'CI passando',
       privado:  'Código em repositório privado',
       fechar:  'Fechar',
       anterior:'Imagem anterior',
@@ -92,7 +93,8 @@ export const translations = {
         resumo:   'Rastreia lotes numa linha de montagem de placas eletrônicas e calcula a eficiência da linha (OEE).',
         desafio:  'Um lote não pode pular nenhuma das seis etapas da linha, e o painel não pode inventar número quando a linha não produziu nada.',
         solucao:  'API em NestJS com Prisma e PostgreSQL libera as seis etapas (SMT, SPI, refusão, AOI, ICT, FCT) em ordem. O OEE sai dos registros das últimas 8 horas e, sem produção, a tela diz "sem dados". A rastreabilidade consulta o histórico gravado pelo número do lote.',
-        prova:    '5 testes Jest: validação do apontamento e fórmula do OEE. A regra de ordem das etapas está no serviço e ainda não tem teste próprio',
+        prova:    '12 testes Jest, 7 deles na regra de ordem das etapas (pular, repetir, fechar o lote), rodando no CI',
+        troca:    'Uma OP com um lote só, em vez de vários lotes por ordem: deixa o apontamento e a rastreabilidade simples de seguir. O custo: ordem dividida em vários lotes fica fora deste MVP.',
       },
       sisvac: {
         contexto: 'TCC reformulado · full-stack',
@@ -210,7 +212,7 @@ export const translations = {
     hero: {
       selo:    'Open to junior roles',
       papel:   'Junior full-stack developer · Android · Applied AI',
-      frase:   'In my AIONS internship I built the validator for payroll payment files (Pix and CNAB240) and automated processes with n8n and AI. The three featured projects have open source code and tests: an Android absence tracker, a wildfire dashboard on public INPE data and a transcriber that runs the AI model in the browser.',
+      frase:   'In my AIONS internship I built the validator for payroll payment files (Pix and CNAB240) and automated processes with n8n and AI. The four featured projects have open source code and tests: a wildfire dashboard on public INPE data, an Android absence tracker, a NestJS API that tracks batches on an assembly line and a transcriber that runs the AI model in the browser.',
       fatos: [
         { rot: 'Based in',   val: 'Manaus, AM, Brazil' },
         { rot: 'Education',  val: 'Systems Analysis and Development, Fametro, graduating Dec 2026' },
@@ -225,7 +227,7 @@ export const translations = {
     projetos: {
       label:   'My own work',
       heading: ['Featured', 'projects'],
-      intro:   'Three projects of mine, with open source code and tests. For each one: the problem, the hard part, the trade-off and the proof.',
+      intro:   'Four projects of mine, with open source code and tests. For each one: the problem, the hard part, the trade-off and the proof.',
       desafio: 'The hard part',
       solucao: 'How I solved it',
       troca:   'The trade-off',
@@ -236,6 +238,7 @@ export const translations = {
       semPrint:'No screenshot yet',
       tecnologias:'Technologies',
       verTestes:'See the tests on GitHub',
+      verCI:    'CI passing',
       privado:  'Source code in a private repository',
       fechar:  'Close',
       anterior:'Previous image',
@@ -280,7 +283,8 @@ export const translations = {
         resumo:   'Tracks batches on an electronics assembly line and computes equipment efficiency (OEE).',
         desafio:  'A batch must never skip any of the six line stages, and the dashboard must not make up numbers when the line produced nothing.',
         solucao:  'A NestJS API with Prisma and PostgreSQL releases the six stages (SMT, SPI, reflow, AOI, ICT, FCT) in order. OEE comes from the last 8 hours of records and, with no production, the UI says "no data". Traceability queries the stored history by batch number.',
-        prova:    '5 Jest tests: production-entry validation and the OEE formula. The stage-order rule lives in the service and has no dedicated test yet',
+        prova:    '12 Jest tests, 7 of them on the stage-order rule (skip, repeat, close the batch), running in CI',
+        troca:    'One batch per production order instead of several: keeps entry and traceability easy to follow. The cost: orders split into several batches are out of this MVP.',
       },
       sisvac: {
         contexto: 'Reworked final-year project · full-stack',

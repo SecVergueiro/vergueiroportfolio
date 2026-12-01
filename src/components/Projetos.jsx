@@ -69,6 +69,11 @@ function Destaque({ projeto, txt, abrir, lang }) {
               {txt.verTestes}<IcoExterno />
             </a>
           )}
+          {projeto.ci && (
+            <a href={projeto.ci} target="_blank" rel="noopener noreferrer" className={styles.provaLink}>
+              {txt.verCI}<IcoExterno />
+            </a>
+          )}
         </div>
 
         <ul className={styles.chips} aria-label={txt.tecnologias}>

@@ -80,7 +80,7 @@
 }
 
 .provaLink {
-  display: inline-flex; align-items: center; gap: .35rem; margin-top: .45rem;
+  display: inline-flex; align-items: center; gap: .35rem; margin-top: .45rem; margin-right: 1.1rem;
   font-family: var(--f-mono); font-size: .8rem; font-weight: 500; color: var(--red-hi);
   text-underline-offset: 3px;
 }
