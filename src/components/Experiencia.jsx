@@ -1,59 +1,54 @@
-import { useEffect, useRef } from 'react'
-import { EXPERIENCIAS } from '../data'
 import { useReveal } from '../hooks/useReveal'
 import { useLang } from '../context/LangContext'
 import styles from './Experiencia.module.css'
 
-export default function Experiencia() {
-  const { lang, t } = useLang()
-  const exp = t.experiencia
-  const titleRef = useReveal()
-  const itemRefs = useRef([])
-  const data = t.experiencias_data
+function Item({ e }) {
+  const ref = useReveal()
+  return (
+    <li ref={ref} className={`${styles.item} reveal`}>
+      <p className={styles.periodo}>{e.periodo}</p>
+      <div>
+        <h3 className={styles.cargo}>{e.cargo}</h3>
+        <p className={styles.empresa}>{e.empresa}</p>
+        <ul className={styles.pontos}>
+          {e.pontos.map(p => <li key={p}>{p}</li>)}
+        </ul>
+        {e.tags?.length > 0 && (
+          <ul className={styles.tags}>
+            {e.tags.map(t => <li key={t} className="chip">{t}</li>)}
+          </ul>
+        )}
+      </div>
+    </li>
+  )
+}
 
-  useEffect(() => {
-    const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry, i) => {
-          if (entry.isIntersecting) {
-            setTimeout(() => entry.target.classList.add(styles.visible), i * 180)
-            obs.unobserve(entry.target)
-          }
-        })
-      },
-      { threshold: 0.2 }
-    )
-    itemRefs.current.forEach(el => el && obs.observe(el))
-    return () => obs.disconnect()
-  }, [])
+export default function Experiencia() {
+  const { t } = useLang()
+  const x = t.experiencia
+  const topoRef = useReveal()
 
   return (
-    <section id="experiencia" className={styles.exp} aria-labelledby="exp-heading">
-      <div className="sec-wrap">
-        <div className={styles.inner}>
-          <div ref={titleRef} className="reveal">
-            <p className="sec-label">{exp.label}</p>
-            <h2 className="sec-heading" id="exp-heading">
-              {exp.heading[0]}<span>{exp.heading[1]}</span>
-            </h2>
-          </div>
-
-          <div className={styles.timeline} role="list">
-            {data.map((e, i) => (
-              <div key={i} ref={el => (itemRefs.current[i] = el)}
-                className={styles.item} role="listitem">
-                <p className={styles.period}>{e.periodo}</p>
-                <p className={styles.role}>{e.cargo}</p>
-                <p className={styles.company}>{e.empresa}</p>
-                {e.tags.length > 0 && (
-                  <div className={styles.tags}>
-                    {e.tags.map(t => <span key={t} className={styles.tag}>{t}</span>)}
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
+    <section id="experiencia" className={`sec ${styles.exp}`} aria-labelledby="exp-titulo">
+      <div className="inner">
+        <div ref={topoRef} className="reveal">
+          <p className="sec-label">{x.label}</p>
+          <h2 id="exp-titulo" className="sec-heading">{x.heading[0]}<span>{x.heading[1]}</span></h2>
         </div>
+
+        <ol className={styles.linha}>
+          <Item e={x.itens[0]} />
+          {x.fora.map(f => (
+            <li key={f.empresa} className={`${styles.item} ${styles.fora}`}>
+              <p className={styles.periodo}>{f.periodo}</p>
+              <div>
+                <p className={styles.foraRot}>{x.outras}</p>
+                <p className={styles.foraTexto}>{f.cargo} · {f.empresa}</p>
+              </div>
+            </li>
+          ))}
+          {x.itens.slice(1).map(e => <Item key={e.empresa} e={e} />)}
+        </ol>
       </div>
     </section>
   )

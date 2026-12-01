@@ -38,73 +38,32 @@ Os arquivos ficam na pasta `dist/` prontos para deploy.
 
 ```
 portfolio/
-├── index.html                  # Entry point HTML (SEO, fonts, meta tags)
-├── vite.config.js
-├── package.json
-├── public/                     # Arquivos estáticos (colocar aqui)
-│   ├── isaquevergueiropic.png  # Sua foto
+├── index.html                  # SEO, fontes e preload da foto
+├── public/
+│   ├── isaquevergueiropic.png  # foto original (usada no Open Graph)
 │   ├── curriculo-isaque-vergueiro.pdf
-│   ├── img/                    # Thumbnails dos projetos
-│   └── imgsisvac/              # Imagens do SISVAC
+│   ├── icons/                  # SVG do devicon, pintados por máscara CSS
+│   └── img/opt/                # WebP em 800 e 1600 px (gerados da imagem original)
 └── src/
-    ├── main.jsx
-    ├── App.jsx                 # Composição de todas as seções
-    ├── styles/
-    │   └── global.css          # CSS global, tokens, reset, utilitários
-    ├── data/
-    │   └── index.js            # Todos os dados: projetos, stack, experiências
-    ├── hooks/
-    │   └── useReveal.js        # Hook para animação de entrada no scroll
+    ├── App.jsx                 # ordem das seções
+    ├── styles/global.css       # tokens, botões, chips, seções
+    ├── data/index.js           # links, imagens e tecnologias de cada projeto
+    ├── data/translations.js    # todos os textos em PT e EN
+    ├── context/LangContext.jsx # idioma, <html lang> e ?lang=en na URL
+    ├── hooks/useReveal.js      # entrada suave ao rolar (respeita movimento reduzido)
     └── components/
-        ├── Cursor              # Cursor customizado (ponto vermelho + anel)
-        ├── Particles           # Partículas flutuantes via Canvas
-        ├── Nav                 # Navegação fixa com underline animado
-        ├── Hero                # Seção inicial com foto, nome e glitch
-        ├── Sobre               # Bio + stats
-        ├── Experiencia         # Timeline vertical de experiências
-        ├── Stack               # Grid de ícones por categoria + idiomas
-        ├── Projetos            # Vitrine SISVAC + grid com filtro
-        ├── Modal               # Modal de detalhe do projeto com carrossel
-        ├── Contato             # Formulário + links (dispara WhatsApp)
-        └── Footer
+        ├── Nav, Hero           # topo: quem é, nível, cidade, formação, currículo
+        ├── Projetos, Modal     # seis projetos com desafio e prova; projetos de curso recolhidos
+        ├── Experiencia, Stack, Formacao
+        ├── Contato             # links diretos + mensagem que abre no WhatsApp
+        └── Icones              # ícones de interface em SVG
 ```
 
----
+## Adicionando um projeto
 
-## Adicionando suas imagens
-
-Coloque os arquivos na pasta `public/`:
-
-```
-public/
-  isaquevergueiropic.png
-  curriculo-isaque-vergueiro.pdf
-  img/
-    meteoraimg.jpeg
-    memotecaangular.jpeg
-    memotecaangular2.jpeg
-    memotecaangular3.jpeg
-    memotecaangularexcluir.jpeg
-    alurabooksangular.jpg
-    listadecomprarangular.jpeg
-    spaceappimg.jpeg
-    organoimage.png
-    organoimage2.jpeg
-    cinetagimg.jpg
-    vidflow.jpeg
-    fokusimg.jpeg
-    alurabooks.jpeg
-    codeconnect.jpeg
-    listadecompras.jpeg
-    loginlol.jpeg
-  imgsisvac/
-    sisvac.jpeg
-    sisvac2.jpeg
-    sisvac3.jpeg
-    sisvac4.jpeg
-    sisvac5.jpeg
-    sisvac6.jpeg
-```
+1. Converta o print para WebP em 800 e 1600 px de largura e ponha em `public/img/opt/` como `<nome>-800.webp` e `<nome>-1600.webp`.
+2. Acrescente o projeto em `DESTAQUES` (`src/data/index.js`) com links e tecnologias.
+3. Escreva os textos (`contexto`, `resumo`, `desafio`, `solucao`, `prova`) em `projetos_data` nos dois idiomas, em `src/data/translations.js`. Número de testes ou medida só depois de conferir no repositório.
 
 ---
 
