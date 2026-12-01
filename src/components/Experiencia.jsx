@@ -1,5 +1,6 @@
 import { useReveal } from '../hooks/useReveal'
 import { useLang } from '../context/LangContext'
+import EstudoCaso from './EstudoCaso'
 import styles from './Experiencia.module.css'
 
 function Item({ e }) {
@@ -38,6 +39,7 @@ export default function Experiencia() {
 
         <ol className={styles.linha}>
           <Item e={x.itens[0]} />
+          <li className={styles.casoItem}><EstudoCaso /></li>
           {x.fora.map(f => (
             <li key={f.empresa} className={`${styles.item} ${styles.fora}`}>
               <p className={styles.periodo}>{f.periodo}</p>
