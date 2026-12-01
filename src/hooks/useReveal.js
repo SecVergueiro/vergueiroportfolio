@@ -23,7 +23,9 @@ export function useReveal() {
       { rootMargin: '0px 0px -8% 0px' },
     )
     obs.observe(el)
-    return () => obs.disconnect()
+    // Rede de segurança: depois de 2,5 s tudo aparece, mesmo sem o observer.
+    const garantia = setTimeout(() => el.classList.remove('pre'), 2500)
+    return () => { obs.disconnect(); clearTimeout(garantia) }
   }, [])
 
   return ref

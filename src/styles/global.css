@@ -88,7 +88,9 @@ button { font: inherit; color: inherit; }
 /* ── Entrada das seções: só deslocamento curto; o conteúdo nunca fica
    invisível se o JS falhar, porque a classe só é posta pelo hook. ── */
 .reveal { transition: opacity .5s ease, transform .5s ease; }
-.reveal.pre { opacity: 0; transform: translateY(16px); }
+/* Nunca opacidade 0: se o observer não disparar (aba em segundo plano, robô
+   de indexação, captura), o conteúdo continua legível. */
+.reveal.pre { opacity: .45; transform: translateY(14px); }
 
 /* ── Seções ── */
 .sec { padding: 5rem 2rem; }

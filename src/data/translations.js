@@ -86,7 +86,7 @@ export const translations = {
         resumo:   'App Android que avisa quantas faltas ainda cabem em cada disciplina da faculdade.',
         desafio:  'Cada disciplina tem regra própria de faltas, os lembretes precisam sobreviver a reinício e troca de fuso, e reinstalar o app não pode apagar o histórico de quem usa.',
         solucao:  'Regras de faltas como funções puras, sem Android, testadas na JVM. Room e DataStore no aparelho, lembretes com WorkManager, injeção de dependência manual. O primeiro APK já saiu assinado com a chave de produção, para as atualizações não exigirem desinstalar.',
-        prova:    '32 testes na JVM e 91 testes instrumentados de tela e banco',
+        prova:    '32 testes na JVM, que rodam no CI, e 91 testes instrumentados de tela e banco, rodados no emulador',
       },
       'smt-pulse': {
         contexto: 'Projeto pessoal · indústria',
@@ -276,7 +276,7 @@ export const translations = {
         resumo:   'Android app that tells how many absences are still allowed in each college course.',
         desafio:  'Each course has its own absence rule, reminders must survive reboots and time zone changes, and reinstalling must never wipe the user history.',
         solucao:  'Absence rules as pure functions with no Android dependency, tested on the JVM. Room and DataStore on the device, reminders with WorkManager, hand-written dependency injection. The first APK already shipped signed with the release key, so updates never require uninstalling.',
-        prova:    '32 JVM tests and 91 instrumented UI and database tests',
+        prova:    '32 JVM tests that run in CI, plus 91 instrumented UI and database tests run on the emulator',
       },
       'smt-pulse': {
         contexto: 'Personal project · manufacturing',

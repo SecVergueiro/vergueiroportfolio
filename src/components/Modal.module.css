@@ -5,7 +5,7 @@
 }
 .dialog::backdrop { background: rgba(4,4,6,.82); backdrop-filter: blur(4px); }
 .dialog[open] { animation: entra .18s ease-out; }
-@keyframes entra { from { opacity: 0; transform: translateY(10px); } }
+@keyframes entra { from { transform: translateY(10px); } }
 
 .box {
   position: relative;
