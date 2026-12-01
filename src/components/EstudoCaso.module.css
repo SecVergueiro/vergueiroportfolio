@@ -1,0 +1,57 @@
+.caso {
+  position: relative; margin: 1rem 0 2.75rem 2rem;
+  background: linear-gradient(180deg, rgba(255,255,255,.025), transparent 60%), var(--card);
+  border: 1px solid var(--line); padding: 1.75rem 2rem 1.6rem;
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+}
+.caso::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--red), var(--violet) 70%, transparent);
+}
+.rotulo {
+  font-family: var(--f-mono); font-size: .75rem; text-transform: uppercase;
+  letter-spacing: .08em; color: var(--red-hi);
+}
+.titulo { font-family: var(--f-display); font-weight: 400; font-size: 2.2rem; line-height: 1; margin-top: .35rem; }
+.contexto { font-family: var(--f-mono); font-size: .8rem; color: var(--violet-hi); margin-top: .4rem; }
+
+.numeros {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem;
+  margin-top: 1.5rem;
+}
+.numeros div { border-left: 2px solid var(--red); padding-left: .9rem; }
+.numeros dd {
+  order: -1; font-family: var(--f-display); font-size: 2.6rem; line-height: 1; color: var(--text);
+}
+.numeros div { display: flex; flex-direction: column; }
+.numeros dt { font-size: .9rem; color: var(--text-2); margin-top: .3rem; }
+
+.fluxo {
+  list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem; margin-top: 1.75rem; counter-reset: passo;
+}
+.fluxo li {
+  position: relative; display: flex; flex-direction: column; gap: .2rem;
+  padding: .9rem 1rem; background: rgba(255,255,255,.035); border: 1px solid var(--line);
+}
+.fluxo li:not(:last-child)::after {
+  content: '›'; position: absolute; right: -1.3rem; top: 50%; transform: translateY(-50%);
+  font-family: var(--f-display); font-size: 1.6rem; color: var(--red-hi);
+}
+.passoNum { font-family: var(--f-mono); font-size: .75rem; color: var(--text-3); }
+.fluxo strong { font-weight: 600; font-size: .98rem; }
+.fluxo span:last-child { font-family: var(--f-mono); font-size: .8rem; color: var(--text-2); }
+
+.texto { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem; color: var(--text-2); font-size: .97rem; }
+.mini {
+  font-family: var(--f-mono); font-size: .75rem; text-transform: uppercase;
+  letter-spacing: .08em; color: var(--text-2); margin-bottom: .3rem;
+}
+.privado { margin-top: 1.25rem; font-family: var(--f-mono); font-size: .8rem; color: var(--text-3); }
+
+@media (max-width: 800px) {
+  .caso { margin-left: 1.4rem; padding: 1.3rem 1.15rem; }
+  .numeros, .fluxo, .texto { grid-template-columns: 1fr; }
+  .fluxo { gap: 1rem; }
+  .fluxo li:not(:last-child)::after { content: '⌄'; right: auto; left: 50%; top: auto; bottom: -1.05rem; transform: translateX(-50%); }
+}
